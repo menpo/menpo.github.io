@@ -13,7 +13,7 @@ kernelspec:
 
 # How To Create Your Own Widgets
 
-This notebook provides a simple tutorial on how to create your own widgets using _MenpoWidgets_, similar to the ones in _Menpo Widgets.ipynb_ and _MenpoFit Widgets.ipynb_. New widgets can be synthesized using the components presented in _Options Widgets.ipynb_. So before continuing with this notebook, please go through that one first.
+This notebook provides a simple tutorial on how to create your own widgets using _MenpoWidgets_, similar to the ones in [Menpo Widgets](menpo-widgets.md) and [MenpoFit Widgets](menpofit-widgets.md). New widgets can be synthesized using the components presented in [Options Widgets](options-widgets.md). So before continuing with this notebook, please go through that one first.
 
 The widget we create here is very simple since the purpose of this tutorial is to provide a basic introduction. The aim of the widget will be to go through a `list` of images and crop them with respect to a proportion of their landmarks. The crop proportion will be controlled by the user using a slider. There will also be some information printing regarding each image's size.
 

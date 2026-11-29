@@ -40,6 +40,10 @@ Install the packages first, see [Installation](../installation/index.md).
 
 ## menpowidgets
 
+* [Menpo Widgets](menpowidgets/menpo-widgets.md)
+* [MenpoFit Widgets](menpowidgets/menpofit-widgets.md)
+* [Options Widgets](menpowidgets/options-widgets.md)
+* [Widgets Tools](menpowidgets/widgets-tools.md)
 * [Create your own widgets](menpowidgets/create-your-own-widgets.md)
 
 ```{toctree}
@@ -66,5 +70,9 @@ Supervised Descent Method <menpofit/sdms-basics>
 Lucas-Kanade <menpofit/lucas-kanade-basics>
 Derivatives of a thin plate spline <menpofit/thin-plate-splines-derivatives>
 Offscreen rasterization <menpo3d/rasterization-basics>
+Menpo Widgets <menpowidgets/menpo-widgets>
+MenpoFit Widgets <menpowidgets/menpofit-widgets>
+Options Widgets <menpowidgets/options-widgets>
+Widgets Tools <menpowidgets/widgets-tools>
 Create your own widgets <menpowidgets/create-your-own-widgets>
 ```
