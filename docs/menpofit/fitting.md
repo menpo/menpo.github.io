@@ -64,10 +64,13 @@ The reason for that is that the fitting process is utilised during the building 
 thus the functionality of a `Fitter` is required. Such models can be trained as:
 
 ```{code-cell} ipython3
+from functools import partial
+
 from menpofit.sdm import SupervisedDescentFitter, NonParametricNewton
 
+# alpha is a ridge penalty: 20 images have fewer samples than the regressors have features
 sd_fitter = SupervisedDescentFitter(training_images[:20],
-                                    sd_algorithm_cls=NonParametricNewton,
+                                    sd_algorithm_cls=partial(NonParametricNewton, alpha=100),
                                     n_iterations=2, n_perturbations=3,
                                     verbose=True)
 ```
