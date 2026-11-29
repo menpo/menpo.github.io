@@ -92,4 +92,4 @@ from menpowidgets import visualize_fitting_results
 visualize_fitting_results(results)
 ```
 
-A single result has the same widget as a method, `result.view_widget()`.
+A single result is shown in the same way, as a list of one: `visualize_fitting_results([result])`.

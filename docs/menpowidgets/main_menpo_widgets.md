@@ -94,10 +94,11 @@ x = list(range(20))
 plot_graph(x, [[v ** 2 for v in x], [v ** 1.5 for v in x]], legend_entries=['x squared', 'x to the 1.5'])
 ```
 
-## The `view_widget` methods
-The images, shapes and landmarks of `menpo` have a `view_widget()` method, which is the same as calling the function above with a list of one object:
+## `view_widget`
+`view_widget` chooses the widget from the type of the object it is given (an image, a point cloud, a graph or a landmark manager, or a list of them):
 
-```python
-image.view_widget()
-pointcloud.view_widget()
+```{code-cell} ipython3
+from menpowidgets import view_widget
+
+view_widget(images[0], figure_size=(6, 4))
 ```

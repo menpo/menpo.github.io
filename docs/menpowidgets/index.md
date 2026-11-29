@@ -67,8 +67,8 @@ def render_function(change):
 ```
 
 ## Styling
-The widgets of `menpowidgets.options` and `menpowidgets.tools` can be restyled with `style(...)` (fonts, borders, colours) and `predefined_style(...)`, which
-applies one of the themes `'minimal'`, `'success'`, `'info'`, `'warning'` and `'danger'`. `set_widget_state(...)` changes the options of a widget, with the
+The widgets are `ipywidgets`, so they take the usual styling traits (`box_style`, `layout`, ...). The widgets of `menpowidgets.options` also have `predefined_style(...)`, which
+applies one of the themes `'success'`, `'info'`, `'warning'` and `'danger'` (`''` removes it). `set_widget_state(...)` changes the options of a widget, with the
 `allow_callback` argument deciding whether the render function is called.
 
 ```{toctree}
