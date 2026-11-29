@@ -121,8 +121,9 @@ for name, results in (("the shifted ground truth", shifted_results), ("the box o
 ## 3. Choosing the regression
 `RegularizedSDM` penalises large regression weights (`alpha`, 0.0001 by default). This matters when there are few training images: each regressor has one weight per
 feature (the pixels of all the patches) and the plain least-squares solution that `SDM` and `SupervisedDescentFitter(sd_algorithm_cls=NonParametricNewton)` use
-needs far more perturbed samples than features, or it over-fits and the cascade diverges. With only a few training images (as in the build of this page, which runs on a handful), `SDM` makes the error *larger*
-by orders of magnitude; give it hundreds of images and more perturbations, or use the regularised version.
+needs far more perturbed samples than features: with fewer, the normal equations are singular and training stops with an error that asks for a ridge penalty (`alpha > 0`),
+and with only a little more it over-fits and the cascade diverges. With only a few training images (as in the build of this page, which runs on a handful) the plain
+regressors need a penalty, which is what `RegularizedSDM` and `partial(NonParametricNewton, alpha=...)` give; use the plain ones with hundreds of images and more perturbations of images and more perturbations, or use the regularised version.
 
 ### The families of regressors
 `sd_algorithm_cls` is a choice on two axes, which is why `menpofit.sdm` has so many classes.
@@ -154,17 +155,21 @@ All of them are used in the same way, with the same fitting results. This builds
 
 ```{code-cell} ipython3
 :tags: [remove-output]
+from functools import partial
+
 from menpofit.sdm import (SupervisedDescentFitter, NonParametricNewton, NonParametricPCRRegression,
                           ParametricShapeNewton, ParametricAppearanceWeightsNewton,
                           FullyParametricWeightsNewton)
 
-variants = [NonParametricNewton, NonParametricPCRRegression, ParametricShapeNewton,
-            ParametricAppearanceWeightsNewton, FullyParametricWeightsNewton]
+# a ridge penalty, as the few images of the build have fewer samples than features
+variants = [partial(NonParametricNewton, alpha=100), NonParametricPCRRegression,
+            partial(ParametricShapeNewton, alpha=100), partial(ParametricAppearanceWeightsNewton, alpha=100),
+            partial(FullyParametricWeightsNewton, alpha=100)]
 for algorithm in variants:
     SupervisedDescentFitter(training_images, group='PTS', sd_algorithm_cls=algorithm,
                             diagonal=100, scales=(0.5, 1.0), patch_shape=(9, 9),
                             n_iterations=2, n_perturbations=4)
-    print(algorithm.__name__, "trained")
+    print(getattr(algorithm, "func", algorithm).__name__, "trained")
 ```
 
 `SupervisedDescentFitter` is the general class: `sd_algorithm_cls` chooses between the non-parametric regressors (the landmarks are the regression target) and the parametric ones
