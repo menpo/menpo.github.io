@@ -16,7 +16,7 @@ kernelspec:
 
 | If you ... | use | because |
 |:--|:--|:--|
-| want the most accurate fit, and have a few hundred annotated images | an [SDM](sdm.md) (`RegularizedSDM`) | in the test below it had the lowest error from both starts (0.019 from a close start, 0.029 from the box of a detector) and a fit takes 0.03 s, about twenty times less than the AAM. It needs its features and the training starts chosen for the task, which the [SDM page](sdm.md) explains |
+| want an accurate fit that rarely fails, and have a few hundred annotated images | an [SDM](sdm.md) (`RegularizedSDM`) | in the small test below it had the lowest error from both starts (0.019 from a close start, 0.029 from the box of a detector) and a fit takes 0.03 s, about twenty times less than the AAM. On the 300-W test sets (502 faces, from the boxes of OpenCV's detector) an SDM and an AAM trained on the same 3,283 images had the same median error (0.025), but 99% of the faces of the SDM were fitted to below 0.1, against 91 to 94% for the AAM. It needs its features and training starts chosen for the task (the SDM trained from wide noise on a tight box had a median error of 0.10 to 0.15 there), which the [SDM page](sdm.md) explains |
 | want a model of the appearance of the face, or a good fit from a detector's box with a model that can synthesise faces | an [AAM](aam.md) (`HolisticAAM` with Lucas-Kanade) | it reduced the error of the detector's box about fourfold (0.19 to 0.043), and its appearance model generates faces |
 | want a fit from a detector's box that is close to the AAM and faster | a [CLM](clm.md) | 0.19 to 0.037 in 0.09 s |
 | need a millisecond fit and can install `dlib` | [ERT](ert.md) (`DlibERT`) | a fast cascade of regression trees (not tested here, dlib is optional) |

@@ -187,7 +187,7 @@ fitter = SupervisedDescentFitter(training_images, group='PTS',
 
 ```{admonition} Memory
 :class: warning
-The regression of a level has as many rows as the shape has coordinates and as many columns as the features of all the patches, and its matrix of normal equations is (features x features): the model of this page has 8,704 features, which is 0.6 GB for that matrix, and training on the 811 images of LFPW peaked at 4.4 GB. Features grow with the number of patches, the size of a patch and the channels of the features, and the matrix with their square: dense SIFT images (8 channels) with 9 x 9 patches have 44,000 features and a matrix of 15 GB. `batch_size` is not available for the supervised descent models in menpofit {{ menpofit_version }}, so if you run out of memory use fewer training images, a smaller `n_perturbations`, smaller features or fewer scales.
+The regression of a level has as many rows as the shape has coordinates and as many columns as the features of all the patches, and its matrix of normal equations is (features x features): the model of this page has 8,704 features, which is 0.6 GB for that matrix, and training on the 811 images of LFPW peaked at 4.4 GB. Features grow with the number of patches, the size of a patch and the channels of the features, and the matrix with their square: dense SIFT images (8 channels) with 9 x 9 patches have 44,000 features and a matrix of 15 GB. Training on 9,849 images (the 3,283 of the 300-W training sets with a mirror and a rotation of each) peaked at 14 GB. Pass the images as a `LazyList`, so that only their normalised copies stay in memory. `batch_size` is not available for the supervised descent models in menpofit {{ menpofit_version }}, so if you run out of memory use fewer training images, a smaller `n_perturbations`, smaller features or fewer scales.
 ```
 
 ### Settings to start from
@@ -201,6 +201,11 @@ These are the settings of the example above; the numbers are from our test, on t
 | `perturb_from_gt_bounding_box` | square box, noise of 20% on scale and 10% on translation | How the training starts are made. The regressors only learn to correct the errors they were trained on, so the perturbations should look like the starts you will fit from: with noise of 3% on the scale and 5% on the translation the fit from the detector's box ended at 0.098, with 10% and 10% at 0.040 and with 20% and 10% at 0.029; from the ground truth moved by 4% of the face size all three gave 0.018. The box of the detector is square, so the training box is made square. |
 | `n_perturbations` | `20` | How many perturbed starts per training image. The regression needs many more samples than features. |
 | `alpha` | `200` (the default is `0.0001`) | The ridge penalty of `RegularizedSDM`. Choose it on held-out images; it depends on the features. With raw pixel patches the default over-fits (a mean error of 0.294 from a start of 0.047). |
+
+```{admonition} Training on real detections
+:class: tip
+The table above is tuned on the six faces of this page, from a tight ground truth box. When we trained on the 300-W images and fitted the 502 faces of its LFPW and HELEN test sets from the boxes of OpenCV's detector, the same recipe (a tight box made square, noise of 20% and 10%) gave a median error of 0.10 to 0.15. What worked was to **train around the boxes of the detector you will fit from** (`bounding_box_group_glob`, with the ground truth box where it finds nothing) with small noise (3% on the scale, 5% on the translation), on the images and their mirrors and rotations of up to 30 degrees (median 0.025, with 99% of the faces below 0.1), and with `alpha=2000`: 20 gave 0.06 and 30,000 gave 0.04 on the same faces. The pretrained fitter, `menpofit.sdm.load_frontal_face_fitter()`, is built that way.
+```
 
 <a id="1"></a>
 
