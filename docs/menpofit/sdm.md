@@ -64,11 +64,11 @@ from menpofit.sdm import RegularizedSDM
 
 
 def perturbed_square_box(gt_box, example_box):
-    """The example box made square, its scale times 1 ± 10% and its translation up to 10% of the box (noise_percentage 0.2, 0.1)."""
+    """The example box made square, its scale times 1 ± 20% and its translation up to 20% of the box (noise_percentage 0.4, 0.2)."""
     lower, _ = example_box.bounds()
     edge = np.max(example_box.range())
     square = bounding_box(lower, lower + np.array((edge, edge)))
-    return noisy_shape_from_bounding_box(gt_box, square, noise_percentage=[0.2, 0, 0.1])
+    return noisy_shape_from_bounding_box(gt_box, square, noise_percentage=[0.4, 0, 0.2])
 
 
 fitter = RegularizedSDM(training_images, group='PTS', alpha=200.0,
@@ -194,16 +194,16 @@ These are the settings of the example above; the numbers are from our test, on t
 
 | Setting | Value here | What it does |
 |:--|:--|:--|
-| `patch_features` | `hellinger_vector_128_dsift` | One SIFT descriptor of 128 values per patch, Hellinger normalised: 8,704 features per sample, whatever the patch size. Plain `vector_128_dsift` fitted a close start much less well (0.046 against 0.019 from the ground truth moved by 4% of the face size). A holistic dense SIFT image (`holistic_features=fast_dsift`) with 5 x 5 patches gave 0.052 and 0.055 (from the shifted ground truth and from the detector's box) in our tests, and with 9 x 9 patches 0.100 and 0.079. |
+| `patch_features` | `hellinger_vector_128_dsift` | One SIFT descriptor of 128 values per patch, Hellinger normalised: 8,704 features per sample, whatever the patch size. In our tests plain `vector_128_dsift`, and a holistic dense SIFT image (`holistic_features=fast_dsift`) with small patches, fitted less well. |
 | `scales`, `patch_shape` | `(0.5, 0.5, 1.0, 1.0)`, 32 x 32 to 16 x 16 | One stage per scale: large patches at half the resolution, smaller ones at the full resolution. |
 | `n_iterations` | `4` | One level per stage. The total is shared out over the scales. |
-| `perturb_from_gt_bounding_box` | square box, `noise_percentage=[0.2, 0, 0.1]`: scale times `1 ± 10%`, translation up to 10% of the box | How the training starts are made. The regressors only learn to correct the errors they were trained on, so the perturbations should look like the starts you will fit from: with noise of 3% on the scale and 5% on the translation the fit from the detector's box ended at 0.098, with 10% and 10% at 0.040 and with 20% and 10% at 0.029; from the ground truth moved by 4% of the face size all three gave 0.018. The box of the detector is square, so the training box is made square. |
+| `perturb_from_gt_bounding_box` | square box, `noise_percentage=[0.4, 0, 0.2]`: scale times `1 ± 20%`, translation up to 20% of the box | How the training starts are made. The regressors only learn to correct the errors they were trained on, so the perturbations should look like the starts you will fit from. From the detector's box, training with `noise_percentage=[0.06, 0, 0.05]` (scale `1 ± 3%`, translation up to 5%) ended at 0.101, with `[0.2, 0, 0.1]` at 0.046, with `[0.4, 0, 0.1]` at 0.038 and with `[0.4, 0, 0.2]` at 0.024; from the ground truth moved by 4% of the face size all four gave 0.019 to 0.020. The box of the detector is square, so the training box is made square. |
 | `n_perturbations` | `20` | How many perturbed starts per training image. The regression needs many more samples than features. |
-| `alpha` | `200` (the default is `0.0001`) | The ridge penalty of `RegularizedSDM`. Choose it on held-out images; it depends on the features. With raw pixel patches the default over-fits (a mean error of 0.294 from a start of 0.047). |
+| `alpha` | `200` (the default is `0.0001`) | The ridge penalty of `RegularizedSDM`. Choose it on held-out images; it depends on the features. With raw pixel patches the default over-fits. |
 
 ```{admonition} Training on real detections
 :class: tip
-The table above is tuned on the six faces of this page, from a tight ground truth box. When we trained on the 300-W images and fitted the 502 faces of its LFPW and HELEN test sets from the boxes of OpenCV's detector, the same recipe (a tight box made square, noise of 20% and 10%) gave a median error of 0.10 to 0.15. What worked was to **train around the boxes of the detector you will fit from** (`bounding_box_group_glob`, with the ground truth box where it finds nothing) with small noise (3% on the scale, 5% on the translation), on the images and their mirrors and rotations of up to 30 degrees (median 0.025, with 99% of the faces below 0.1), and with `alpha=2000`: 20 gave 0.06 and 30,000 gave 0.04 on the same faces. The pretrained fitter, `menpofit.sdm.load_frontal_face_fitter()`, is built that way.
+The table above is tuned on the six faces of this page, from the ground truth box made square. For faces found by a detector, **train around the boxes of the detector you will fit from** (`bounding_box_group_glob`, with the ground truth box where it finds nothing), with small noise, since those are the starts the regressors will see. The pretrained fitter, `menpofit.sdm.load_frontal_face_fitter()`, is built that way: on the 3,283 training images of 300-W, around the boxes of OpenCV's detector with `noise_percentage=[0.03, 0, 0.05]`, on the images and their mirrors and rotations of up to 30 degrees, with `alpha=2000`. On the 502 faces of the LFPW and HELEN test sets of 300-W, fitted from the boxes of the same detector, it has a median error of 0.025, with 99% of the faces below 0.1.
 ```
 
 <a id="1"></a>

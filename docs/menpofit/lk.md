@@ -154,9 +154,9 @@ print(result)
 ```
 
 ```{note}
-Whether the fit converges depends on the start, and the start here is random (the generator is seeded, and this seed is one of the good ones). We tried 8 seeds on this image with `noise_percentage=0.05`: the fitter above
-converged to an error of about zero for 5 of them, stopped at 0.09 for 2 and diverged for 1. With `noise_percentage=0.1` and rotation allowed, the Inverse-Compositional fitter ended
-with a smaller error than it started with for half of the 8 seeds, and a Forward-Compositional fitter (`ForwardCompositional`, slower per iteration) for all of them.
+Whether the fit converges depends on the start, and the start here is random (the generator is seeded, so the example is always the same). We tried 8 seeds on this image with `noise_percentage=0.05`: the fitter above
+converged to an error of about zero for all of them. With `noise_percentage=0.1` and rotation allowed, the Inverse-Compositional fitter converged for 6 of the 8 seeds and
+diverged for 2, and a Forward-Compositional fitter (`ForwardCompositional`, slower per iteration) converged for all of them.
 ```
 
 The initial and final bounding boxes can be viewed as:

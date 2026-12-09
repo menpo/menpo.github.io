@@ -240,7 +240,7 @@ fitter = GaussNewtonAPSFitter(aps, n_shape=[3, 12], weight=200.)
 initial_errors, final_errors = [], []
 for i, image in enumerate(test_images):
     gt_shape = image.landmarks['PTS']
-    result = fitter.fit_from_shape(image, shifted(gt_shape, i), max_iters=30, gt_shape=gt_shape)
+    result = fitter.fit_from_shape(image, shifted(gt_shape, i), max_iters=10, gt_shape=gt_shape)
     initial_errors.append(result.initial_error())
     final_errors.append(result.final_error())
 
@@ -263,7 +263,7 @@ the AAM with a detector's box, and in our test its gain over this start is modes
 | `max_shape_components` | `25` | The size of the shape model. |
 | `n_shape` (fitter) | `[3, 12]` | Components used while fitting. |
 | `weight` | `200` | Multiplies the deformation prior (λ above) against the appearance cost. |
-| `max_iters` | `30` | In our test 30 iterations were slightly better than 10 or 50. |
+| `max_iters` | `10` | In total over the scales. In our test 10 iterations ended at 0.044, 30 at 0.046 and 50 at 0.047: more do not help a close start. |
 
 <a id="references"></a>
 

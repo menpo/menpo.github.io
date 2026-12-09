@@ -68,7 +68,7 @@ print(clm)
 ```{recorded-output} model
 ```
 
-The correlation filters work on the features of `holistic_features`: dense SIFT descriptors (`fast_dsift`) are much better than raw pixels. The fitter takes the number of shape components to use at each scale (on a trimmed copy of the model, see [Fitting](fitting.md)). Use few: the experts are local and noisy, so the shape model has to do most of the work. The experiment code of [<a href="#4">4</a>] uses `[3, 6]` (3 at the coarse scale, 6 at the fine one); `[3, 12]` gave the same error in our test (0.0322, against 0.0327). in our own test on the page's data, 10 or 20 components with smaller patches left the fit worse than its start, and `ActiveShapeModel` was no better than its start either, so the example uses `RegularisedLandmarkMeanShift`:
+The correlation filters work on the features of `holistic_features`: dense SIFT descriptors (`fast_dsift`) are much better than raw pixels. The fitter takes the number of shape components to use at each scale (on a trimmed copy of the model, see [Fitting](fitting.md)). Use few: the experts are local and noisy, so the shape model has to do most of the work. The experiment code of [<a href="#4">4</a>] uses `[3, 6]` (3 at the coarse scale, 6 at the fine one); `[3, 12]` gave about the same error in our test (0.0311, against 0.0314). In our test on the page's data `ActiveShapeModel` ended worse than its start (0.0496, from 0.0469), so the example uses `RegularisedLandmarkMeanShift`:
 
 ```{code-cell} ipython3
 :tags: [remove-output, record-fit]
@@ -137,7 +137,7 @@ This is the least documented part of `menpofit`; if you build something with it 
 | `diagonal`, `scales` | `100`, `(0.5, 1.0)` | The resolution of the model. |
 | `n_shape` (fitter) | `[3, 12]` | Components of the shape model used while fitting: use few. |
 | `gd_algorithm_cls` | `RegularisedLandmarkMeanShift` | In our test it improved a good start; `ActiveShapeModel` did not. |
-| `max_iters` | `20` | With 3 iterations the improvement was smaller (0.0469 to 0.0419 against 0.0322 with 20). |
+| `max_iters` | `20` | With 3 iterations the improvement was smaller (0.0469 to 0.0433, against 0.0311 with 20 and 0.0304 with 40). |
 
 <a id="1"></a>
 
