@@ -72,7 +72,15 @@ print(hasattr(model, "trim_components_inplace"))
 
 * Fitting 3D Morphable Models (`LucasKanadeMMFitter`, its algorithms and `menpo3d.result`) is removed: it is
   `menpofit.morphable_model` (see [menpofit](#menpofit) above). The model classes stay in `menpo3d.morphablemodel`.
-* `MultilinearModel` uses trimmed models. `ShapeModel.project` no longer sets and restores `n_active_components`.
+* `MultilinearModel.n_active_components` is removed: use `n_components` and `trim_components(n)`. `MultilinearModel.project` fits
+  every model's weights, from the sum of their means (it used the first model's mean and left the others' weights at zero).
+  `ShapeModel.project` no longer sets and restores `n_active_components`.
+* `GLRasterizer.rasterize_barycentric_coordinate_image` returns `(bcoords_image, tri_index_image)`, in the order of the CPU
+  `rasterize_barycentric_coordinate_images` (it was the other way round). The OpenGL rasterizer draws upright, at menpo's pixel
+  centres: code that flipped its images must stop.
+* The cameras' principal point defaults to `((height - 1) / 2, (width - 1) / 2)`, menpo's pixel centres.
+  `PerspectiveProjection.init_from_2d_projected_shape` is removed: use `PerspectiveCamera.init_from_2d_projected_shape`.
+* `.pts3` landmarks import as 3D, and landmark files next to a mesh are attached to it.
 * The closest-point and barycentric methods are methods of menpo's meshes (`mesh.snap_pointcloud_to_surface(...)`,
   `mesh.barycentric_coordinates_of_pointcloud(...)` and so on). `menpo3d.barycentric` and `menpo3d.closest_point` still work, with a
   deprecation warning.

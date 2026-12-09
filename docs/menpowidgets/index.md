@@ -44,7 +44,8 @@ and use it in JupyterLab or the classic notebook.
 2. [**Widget components**](components.md) are the building blocks the main widgets are made of, for example the options for colours, zoom, landmarks or rendering.
 
 ## Trait and render callback
-All the widgets are subclasses of `menpowidgets.abstract.MenpoWidget`, which is an `ipywidgets` box. They have:
+Most widgets (all but `TextPrintWidget`, the save-figure widgets, `LogoWidget` and `MenpoTab`) are subclasses of
+`menpowidgets.abstract.MenpoWidget`, which is an `ipywidgets` box. They have:
 
 * a `selected_values` trait that changes whenever the user changes something that should trigger a redraw. Its type depends on the widget;
 * a `render_function`, passed in on construction, that is called on every change;

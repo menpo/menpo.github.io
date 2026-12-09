@@ -35,7 +35,7 @@ Below we present the functionalities of each one of them separately. Specificall
 +++
 
 ## 1. Basics
-As explained in the [guide](../../menpowidgets/index.md), all the widgets presented here are subclasses of `menpowidgets.abstract.MenpoWidget`, thus they follow the same rules, which are:
+As explained in the [guide](../../menpowidgets/index.md), the widgets presented here (except `LogoWidget` and `MenpoTab`, which have no render callback) are subclasses of `menpowidgets.abstract.MenpoWidget`, thus they follow the same rules, which are:
 
 * They expect as input the initial options, as well as the rendering callback function.
 * They implement `add_render_function()`, `remove_render_function()`, `replace_render_function()` and `call_render_function()`.

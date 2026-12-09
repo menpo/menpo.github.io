@@ -32,7 +32,7 @@ Herein, we present the widgets that can be used as components in order to assemb
 +++
 
 ## 1. Basics
-As explained in the [guide](../../menpowidgets/index.md) and similar to the widgets of [Widgets Tools](widgets-tools.md), all the widgets presented here are subclasses of `menpowidgets.abstract.MenpoWidget`, thus they follow the same rules, which are:
+As explained in the [guide](../../menpowidgets/index.md) and similar to the widgets of [Widgets Tools](widgets-tools.md), the widgets presented here (except `TextPrintWidget` and the save-figure widgets, which have no render callback) are subclasses of `menpowidgets.abstract.MenpoWidget`, thus they follow the same rules, which are:
 
 * They expect as input the rendering callback function.
 * They implement `add_render_function()`, `remove_render_function()`, `replace_render_function()` and `call_render_function()`.
