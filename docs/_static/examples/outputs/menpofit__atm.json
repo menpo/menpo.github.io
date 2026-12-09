@@ -3,7 +3,7 @@
     "hash": "9f52578319b47a47",
     "outputs": [
       {
-        "text": "from the detector's box:  0.2067 -> 0.2012\nfrom the shifted shape:   0.0759 -> 0.0095",
+        "text": "from the detector's box:  0.2061 -> 0.2014\nfrom the shifted shape:   0.0759 -> 0.0095",
         "type": "text"
       }
     ]

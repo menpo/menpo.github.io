@@ -3,7 +3,7 @@
     "hash": "7a40aea7b69b8774",
     "outputs": [
       {
-        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0781\nFinal error: 0.0373\nFitting result of 68 landmark points.\nInitial error: 0.0598\nFinal error: 0.0261\nFitting result of 68 landmark points.\nInitial error: 0.1122\nFinal error: 0.0207\nFitting result of 68 landmark points.\nInitial error: 0.1103\nFinal error: 0.0314\nFitting result of 68 landmark points.\nInitial error: 0.1087\nFinal error: 0.0296",
+        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0503\nFinal error: 0.0314\nFitting result of 68 landmark points.\nInitial error: 0.0893\nFinal error: 0.0274\nFitting result of 68 landmark points.\nInitial error: 0.0633\nFinal error: 0.0188\nFitting result of 68 landmark points.\nInitial error: 0.0531\nFinal error: 0.0327\nFitting result of 68 landmark points.\nInitial error: 0.0571\nFinal error: 0.0306",
         "type": "text"
       }
     ]

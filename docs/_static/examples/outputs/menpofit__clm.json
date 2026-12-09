@@ -3,7 +3,7 @@
     "hash": "255abf525c3593a4",
     "outputs": [
       {
-        "text": "mean initial error: 0.0469   mean final error: 0.0322",
+        "text": "mean initial error: 0.0469   mean final error: 0.0311",
         "type": "text"
       }
     ]
