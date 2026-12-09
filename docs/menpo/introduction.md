@@ -13,8 +13,8 @@ Introduction
 
 **Images**
 -   {py:class}`Image <menpo.image.Image>` - n-dimensional image with k-channels of `dtype` data
--   {py:class}`BooleanImage <menpo.image.BooleanImage>` - `Image` restricted to 1 channel of `np.bool` data, and with additional methods for masking operations
--   {py:class}`MaskedImage <menpo.image.MaskedImage>` - `Image` with a `BooleanImage` attached. Has methods for masking operations on an image with k-channels of `dtype` data
+-   A mask is an `Image` of 1 channel of `bool` data; `Image` has the masking methods (`n_true`, `true_indices`, `invert`...). (`BooleanImage` is deprecated.)
+-   {py:class}`MaskedImage <menpo.image.MaskedImage>` - `Image` with a mask attached. Has methods for masking operations on an image with k-channels of `dtype` data
 
 **Shapes**
 -   {py:class}`PointCloud <menpo.shape.PointCloud>` - n-dimensional ordered point collection

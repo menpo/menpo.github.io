@@ -64,6 +64,10 @@ The models that are implemented in `menpofit` are:
 
 If you are not sure which to use, read [Which model should I use?](choosing.md "A comparison of the models").
 
+### 3D Morphable Models
+[**3D Morphable Models**](morphable_model.md "3D Morphable Models") fit a 3D model of a face's shape and texture, and the camera,
+to an image from its landmarks (with the `3d` extra: `pip install "menpofit[3d]"`).
+
 Finally, please see the [References](references.md "List of implemented papers") for an indicative list of papers that are implemented in `menpofit`.
 
 #### Deformable Objects
@@ -92,6 +96,7 @@ Point Distribution Model </menpofit/pdm>
 Affine Image Alignment </menpofit/affine_image_alignment>
 Deformable Image Alignment </menpofit/deformable_image_alignment>
 Landmark Localization </menpofit/landmark_localization>
+3D Morphable Models </menpofit/morphable_model>
 References </menpofit/references>
 API Documentation <https://menpofit.readthedocs.io/>
 ```

@@ -2,7 +2,7 @@
 # menpo is the 0.13 release candidate (the PCA API of menpo #901) and the others are their master
 # branches, which already use it, until their 0.13-compatible releases are published. The install page, versions and
 # extras are read from their metadata, so the build always describes exactly what is installed here.
-menpo==0.13.0rc1
+menpo==0.13.0rc6
 menpofit @ git+https://github.com/menpo/menpofit@master
 menpowidgets @ git+https://github.com/menpo/menpowidgets@master
 menpodetect @ git+https://github.com/menpo/menpodetect@master

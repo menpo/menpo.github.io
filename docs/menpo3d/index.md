@@ -97,6 +97,12 @@ a ridge term to the system. The default `0.0` is the plain solve.
 
 ## Rasterizing and unwrapping
 
-`menpo3d.rasterize` renders a mesh to a `menpo` image, `menpo3d.unwrap` flattens a mesh to 2D (for example cylindrical unwrapping of a head),
-and `menpo3d.barycentric` converts between barycentric and Cartesian coordinates. See the
+`menpo3d.rasterize` renders a mesh to a `menpo` image and `menpo3d.unwrap` flattens a mesh to 2D (for example cylindrical unwrapping of a
+head). Converting between barycentric and Cartesian coordinates, and finding the closest points on a mesh, are methods of menpo's meshes
+(`mesh.barycentric_coordinates_of_pointcloud(...)`, `mesh.snap_pointcloud_to_surface(...)`). See the
 [API documentation](https://menpo3d.readthedocs.io/en/stable/) for the full list.
+
+## Morphable models
+
+`menpo3d.morphablemodel` has the 3D Morphable Model classes (`ColouredMorphableModel`, `TexturedMorphableModel`, `MultilinearModel`).
+Fitting one to an image is in menpofit: `menpofit.morphable_model` (install `menpofit[3d]`).
