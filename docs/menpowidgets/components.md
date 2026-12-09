@@ -31,7 +31,7 @@ These are the building blocks of the [main widgets](main_menpo_widgets.md): `men
 landmarks, channels, patches, animation...) and `menpowidgets.tools` has the lower level ones (colour selection, zoom, axes, index selection...) that the options widgets are built from.
 You only need them to build your own widget out of the same parts. They all share the [trait and render callback](index.md) interface.
 
-The tables below are generated from the installed package, so they list exactly the classes of menpowidgets {{ menpowidgets_version }}.
+The tables below are generated from the installed package, so they list exactly the `MenpoWidget` classes of menpowidgets {{ menpowidgets_version }}.
 
 ```{code-cell} ipython3
 :tags: [remove-input]

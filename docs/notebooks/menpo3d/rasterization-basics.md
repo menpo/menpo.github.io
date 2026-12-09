@@ -77,11 +77,11 @@ it and `set_pose` restores it, see [menpo3d](../../menpo3d/index.md). The raster
 ```
 
 ## Which triangle, and where in it
-For every pixel the rasterizer can give the index of the triangle that covers it and the barycentric coordinates of the pixel in that triangle. These
+For every pixel the rasterizer can give the barycentric coordinates of the pixel in the triangle that covers it, and the index of that triangle. These
 two images are all that is needed to interpolate any per-vertex quantity (colours, normals, a shape) across the image:
 
 ```{code-cell} ipython3
-tri_indices, bcoords = rasterizer.rasterize_barycentric_coordinate_image(mesh)
+bcoords, tri_indices = rasterizer.rasterize_barycentric_coordinate_image(mesh)
 tri_indices.shape, bcoords.shape
 ```
 
@@ -93,7 +93,7 @@ print("barycentric coordinates sum to one:", np.allclose(bcoords.pixels.sum(axis
 ```
 
 ## Without OpenGL
-The NumPy rasterizer takes a mesh that is already in image coordinates (x and y are pixels, z is the depth) and returns the same two images.
+The NumPy rasterizer takes a mesh that is already in image coordinates (the first two coordinates are pixels, row and column, and the third is the depth) and returns the same two images.
 `model_to_image_transform` of a `GLRasterizer` maps a mesh from the model to image coordinates:
 
 ```{code-cell} ipython3

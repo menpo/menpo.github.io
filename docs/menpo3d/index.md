@@ -47,7 +47,8 @@ mesh = m3io.import_builtin_asset("james.obj")
 mesh
 ```
 
-Use `import_mesh` and `import_meshes` for your own `.obj`, `.ply`, `.off`, `.stl` and `.wrl` files. The result is a `TriMesh`
+Use `import_mesh` and `import_meshes` for your own `.obj`, `.ply`, `.stl`, `.wrl` and `.mjson` files. Landmark files of the same name (`.lm3`, `.pts3`, `.bnd`, `.lan`,
+`.ljson`) are attached to the mesh. The result is a `TriMesh`
 (or a `TexturedTriMesh` / `ColouredTriMesh`) that behaves like any other `menpo` shape.
 
 ### One point per face corner
@@ -92,8 +93,10 @@ import inspect
 str(inspect.signature(non_rigid_icp))
 ```
 
-If the solve is badly conditioned (a warning about the linear system, or a result with spikes), pass a small positive `damping`, which adds
-a ridge term to the system. The default `0.0` is the plain solve.
+When many vertices have a weight of 0 (`data_weights`, `landmark_weights`) the system is singular: scikit-sparse's solver raises
+`CholmodNotPositiveDefiniteError` and the scipy one warns or gives a result with spikes. A small positive `damping` (such as `1e-6`)
+makes it solvable, at the cost of pulling the transforms towards the identity (the undeformed source) by that much. The default `0.0`
+is the plain solve.
 
 ## Rasterizing and unwrapping
 

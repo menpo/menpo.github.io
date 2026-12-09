@@ -120,7 +120,7 @@ anim_wid.predefined_style(style=animation_widget_style)
 
 ### 4. Define Render Function
 
-The final step is to define the rendering callback function that will get called everytime a widget value is changed. The function needs to get the image index and proportion value, copy the original image, crop it, visualize it and update the printed info. Remember that all funtions that are used as callbacks in IPython widgets need to get two arguments: _name_ and _value_.
+The final step is to define the rendering callback function that will get called everytime a widget value is changed. The function needs to get the image index and proportion value, copy the original image, crop it, visualize it and update the printed info. Remember that a callback of an `ipywidgets` trait takes one argument, the `change` dictionary of `traitlets`.
 
 ```{code-cell}
 from IPython.display import clear_output
@@ -163,7 +163,7 @@ render_function({})
 
 ### 5. Final Widget Function
 
-Let's now define a function that summarizes the above steps. It will get as input the images `list` and a `style` argument that can be either `'coloured'` or `'minimal'`.
+Let's now define a function that summarizes the above steps. It will get as input the images `list` and a `style` argument that is either `'coloured'` or `'minimal'` (no theme).
 
 ```{code-cell}
 from IPython.display import display
@@ -184,8 +184,8 @@ def crop_images_widget(images, style='coloured'):
     # Styling
     final_widget_style = ''
     border_width = 0
-    print_widget_style = 'minimal'
-    animation_widget_style = 'minimal'
+    print_widget_style = ''
+    animation_widget_style = ''
     if style == 'coloured':
         final_widget_style = 'info'
         print_widget_style = 'warning'
