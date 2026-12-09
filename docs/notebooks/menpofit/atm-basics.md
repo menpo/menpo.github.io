@@ -111,7 +111,7 @@ The previous cell has created a `LucasKanadeATMFitter` that will fit images usin
 
 +++
 
-Fitting a `LucasKanadeATMFitter` to an image is as simple as calling its `fit` method. An ATM has no model of appearance: it can only find what looks like its template, so the template of a real application comes from another image of the same subject (for example the previous frame of a video). To keep this example self-contained, we fit the image that the template was taken from, starting from a perturbation of its ground truth!!!
+Fitting a `LucasKanadeATMFitter` to an image is as simple as calling its `fit_from_shape` (or `fit_from_bb`) method. An ATM has no model of appearance: it can only find what looks like its template, so the template of a real application comes from another image of the same subject (for example the previous frame of a video). To keep this example self-contained, we fit the image that the template was taken from, starting from a perturbation of its ground truth!!!
 
 ```{code-cell}
 test_image = template_image

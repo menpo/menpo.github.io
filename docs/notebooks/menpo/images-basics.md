@@ -27,7 +27,7 @@ This notebook presents the basics about images within Menpo. It includes the fol
 
 **Images** are simply **n-dimensional** regular arrays of **pixels** where **n >= 2**. Each pixel has **k-channels** of information. All pixels and all channels are of the same data type, but there is no restriction in general on what that data type is.
 
-There are two main subclasses of `Image` - `BooleanImage` and `MaskedImage`. The vast majority of the functionality is provided by `Image` and hence available on all three Image types - the subclasses are simple specializations which will be explained in this notebook.
+`MaskedImage` is the one subclass of `Image`, and a mask is itself an `Image` of one channel of `bool` pixels. The vast majority of the functionality is provided by `Image` and hence available on masks and masked images too - they are explained in this notebook.
 
 **Note that for efficieny reasons, we store images by having the channels in the first axis!**
 
@@ -161,7 +161,7 @@ lenna.view(channels=[1, 2]);
 ```
 
 **crop**
-- All images are cropable. There are two core crop methods: `crop_inplace()`, which is inplace, and `crop()` which returns the cropped image without damaging the instance it is called on. Both execute identical code paths. To crop we provide the minimum values per dimension where we want the crop to start, and the maximum values where we want the crop to end. For example, to crop Takeo from the centre down to the bottom corner, we could do
+- All images are cropable. `crop()` returns the cropped image without changing the instance it is called on. To crop we provide the minimum values per dimension where we want the crop to start, and the maximum values where we want the crop to end. For example, to crop Takeo from the centre down to the bottom corner, we could do
 
 ```{code-cell}
 takeo_cropped = takeo.crop(takeo.centre(), np.array(takeo.shape))
@@ -208,31 +208,31 @@ Note that the `view_landmarks()` has lots of rendering options regarding axes, n
 
 +++
 
-## 3. BooleanImage
+## 3. Masks
 
 `(!<B>!, i, j, ...., n)`
 
 +++
 
-The first concrete Image subclass we will look at is `BooleanImage`. This is an **n-dimensional** image with a single channel per pixel. The datatype of this image is `np.bool`. First, remember that `BooleanImage` is a subclass of `Image` and so all of the above features apply again.
+A mask is an `Image` of a single channel of `bool` pixels, and `Image` has the mask methods (`n_true`, `true_indices`, `invert`...). It is an `Image`, so all of the above features apply again. (`BooleanImage` is deprecated: its constructors still work, with a warning, and give an `Image`.)
 
 ```{code-cell}
-from menpo.image import BooleanImage
+from menpo.image import Image
 random_seed = np.random.random(lenna.shape) # shape doesn't include channel - and that's what we want
-random_mask = BooleanImage(random_seed > 0.5)
+random_mask = Image(random_seed > 0.5)
 print("the mask's shape is as expected: {}".format(random_mask.shape))
 print("the channel has been added to the mask's pixel's shape for us: {}".format(random_mask.pixels.shape))
 random_mask.view();
 ```
 
-Note that the constructor for the Boolean Image doesn't require you to pass in the redundant channel axis - it's created for you.
+Note that a 2D `bool` array doesn't need the redundant channel axis - it's created for you.
 
-**blank()**
-- If you just want a quick all true or all false mask use the `blank()` method. You can rely on this existing on every concrete Image class.
+**init_blank()**
+- If you just want a quick all true or all false mask use `Image.init_blank` with `dtype=bool`.
 
 ```{code-cell}
-all_true_mask = BooleanImage.init_blank((120, 240))
-all_false_mask = BooleanImage.init_blank((120, 240), fill=False)
+all_true_mask = Image.init_blank((120, 240), fill=True, dtype=bool)
+all_false_mask = Image.init_blank((120, 240), fill=False, dtype=bool)
 ```
 
 **metrics**
@@ -247,7 +247,7 @@ print('proportion_false on random_mask: {:.3}'.format(random_mask.proportion_fal
 ```
 
 **true_indices/false_indices** 
-- In addition, `BooleanImage` has functionality that aids in the use of the class as a mask to another image. The indices properties give you access to the coordinates of the True and False values as if the mask had been flattened.
+- In addition, a mask has functionality that aids in the use of the class as a mask to another image. The indices properties give you access to the coordinates of the True and False values as if the mask had been flattened.
 
 ```{code-cell}
 from copy import deepcopy
@@ -268,11 +268,11 @@ print('The shape of indices: {}'.format(small_amount_true.indices().shape))
 # note that indices = true_indices + false_indices
 ```
 
-**mask**
-- if you need to directly mask another image of the same size (with an arbitriy number of channels) use the `mask` property. This is used heavily in `MaskedImage`.
+**pixels[0]**
+- if you need to directly mask another image of the same size (with an arbitrary number of channels) use the mask's `bool` array, `pixels[0]`. This is used heavily in `MaskedImage`.
 
 ```{code-cell}
-lenna_masked_pixels_flatted = lenna.pixels[0, random_mask.mask]
+lenna_masked_pixels_flatted = lenna.pixels[0, random_mask.pixels[0]]
 lenna_masked_pixels_flatted.shape
 # note we can only do this as random_mask is the shape of lenna
 print('Is Lenna and random mask the same shape? {}'.format(lenna.shape == random_mask.shape))
@@ -298,7 +298,7 @@ The last `Image` subclass is `MaskedImage`. Note that **all images imported thro
 +++
 
 **mask**
-- All `MaskedImage`s have a `BooleanImage` of appropriate size attached to them at the mask property. On construction, a mask can be specified at the `mask` kwarg (either a boolean `ndarray` or a `BooleanImage` instance). If nothing is provided, the mask is set to all true. A `MaskedImage` with an all true mask behaves exactly as an Image - abeit with a performance penalty. An `Image` instance can be converted to `MaskedImage` using the `as_masked()` method.
+- All `MaskedImage`s have a mask of appropriate size, an `Image` of one channel of `bool` pixels, at the `mask` property. On construction, a mask can be specified at the `mask` kwarg (either a boolean `ndarray` or any one-channel `Image`). If nothing is provided, the mask is set to all true. A `MaskedImage` with an all true mask behaves exactly as an Image - abeit with a performance penalty. An `Image` instance can be converted to `MaskedImage` using the `as_masked()` method.
 
 ```{code-cell}
 takeo_masked = takeo.as_masked()
@@ -311,7 +311,7 @@ breakingbad_masked.mask.view(new_figure=True, figure_size=(6, 4), render_axes=Tr
 ```
 
 **constrain_mask_to_landmarks**
-- It allows us to update the mask to equal the convex hull around some landmarks on the image. You can choose a particular group of landmarks (e.g. PTS) and then a specific label (e.g. perimeter). By default, if neither are provided (and if their is only one landmark group) all the landmarks are used to form a convex hull.
+- It restricts the mask to the convex hull of a group of landmarks (e.g. PTS): pixels outside it become False, pixels inside keep their mask value. If no group is given and there is only one, it is used.
 
 ```{code-cell}
 bb_masked_constrained = breakingbad_masked.constrain_mask_to_landmarks()
@@ -344,7 +344,7 @@ print('vector of bb_masked_constrained is of shape {}'.format(vectorized_bad.sha
 ```
 
 **constrain_mask_to_landmarks**
-Allows us to update the mask to equal the convex hull around some landmarks on the image. You can choose a particular group of landmarks (e.g. `PTS`) and then a specific label (e.g. `perimeter`). By default, if neither are provided (and if their is only one landmark group) all the landmarks are used to form a convex hull.
+Restricts the mask to the convex hull of a group of landmarks (e.g. `PTS`): pixels outside it become False, pixels inside keep their mask value. If no group is given and there is only one, it is used.
 
 +++
 

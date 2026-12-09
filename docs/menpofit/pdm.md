@@ -102,8 +102,9 @@ print(shape_model)
 ## 2. Trimming components
 The model above keeps every component. When using it for projection or reconstruction, the whole subspace is used,
 including the last components, which mostly capture noise. To remove them, **trim** the model. `trim_components` returns
-a new, smaller model and leaves the original unchanged; the arrays of the new model are read-only views, so it costs
-no memory. Give either the number of PCA components to keep:
+a new, smaller PDM and leaves the original unchanged. (A menpo `PCAModel`'s trimmed arrays are read-only views of the
+original's; an `OrthoPDM` re-orthonormalises against its similarity model, so its arrays are the size of what it keeps.)
+Give either the number of PCA components to keep:
 
 ```{code-cell} ipython3
 small_model = shape_model.trim_components(10)
@@ -122,13 +123,14 @@ The original is not modified, so you can derive several models from one:
 shape_model.n_components, small_model.n_components
 ```
 
-To trim a model in place instead, use `trim_components_inplace(n)`. It rebinds the model's arrays to the trimmed views, and,
-like every `*_inplace` method in menpo, never writes into the existing arrays (so models that share them are not affected).
+A menpo PCA model can also be trimmed in place with `trim_components_inplace(n)`, which rebinds the model's arrays to the
+trimmed views and, like every `*_inplace` method in menpo, never writes into the existing arrays (so models that share them
+are not affected). A PDM has no in-place trim: use `trim_components`.
 
 ```{admonition} Upgrading from menpo 0.12
 :class: warning
 `n_active_components` has been removed, and with it assigning to it (`model.n_active_components = 20`), the `components`
-setter and `increment()`. Replace `model.n_active_components = n` with `model = model.trim_components(n)`, or
+setter, and `increment()` (now `increment_inplace(samples)`). Replace `model.n_active_components = n` with `model = model.trim_components(n)`, or
 `model.trim_components_inplace(n)` to keep modifying the same object. `trim_components(n)` used to trim in place; it now
 returns the trimmed model, so code that ignores the return value no longer changes anything.
 ```
@@ -209,19 +211,21 @@ plt.gca().set_title("Reconstructed shape");
 The procedure that is applied inside `set_target()` involves the following steps:
 
 ```{code-cell} ipython3
-from menpo.transform import AlignmentAffine
+from menpo.transform import AlignmentSimilarity
 
-# Find the affine transform that normalizes the shape with respect to the mean shape
-transform = AlignmentAffine(shape, small_model.model.mean())
+# Find the similarity transform that aligns the mean shape with the shape (an OrthoPDM finds it by projecting
+# the shape onto its similarity model, which gives the same least-squares similarity)
+transform = AlignmentSimilarity(small_model.model.mean(), shape)
 
-# Normalize the shape and project it
-normalized_shape = transform.apply(shape)
+# Normalize the shape (undo the similarity) and project it
+normalized_shape = transform.pseudoinverse().apply(shape)
 weights = small_model.model.project(normalized_shape)
 print("Weights:", np.round(weights, 2))
 
-# Reconstruct the normalized shape and apply the pseudoinverse of the affine transform
+# Reconstruct the normalized shape and apply the similarity transform
 reconstructed_normalized_shape = small_model.model.instance(weights)
-reconstructed_shape = transform.pseudoinverse().apply(reconstructed_normalized_shape)
+reconstructed_shape = transform.apply(reconstructed_normalized_shape)
+print("Same as set_target:", np.allclose(reconstructed_shape.points, small_model.target.points, atol=1e-6))
 
 plt.subplot(121)
 shape.view(render_axes=False)

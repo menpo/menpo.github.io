@@ -37,7 +37,7 @@ Two fitting algorithms are available in `menpofit.clm`:
 
 **RegularisedLandmarkMeanShift** [<a href="#2">2</a>]  
 Moves every landmark towards the peak of its response (a mean shift on the response map, weighted by `kernel_covariance`) and then projects
-the result onto the shape model, with `rho` weighing the regularisation.
+the result onto the shape model (with `map_inference=True` in the fit, regularised by a prior whose weight is the shape model's noise variance).
 
 **ActiveShapeModel** [<a href="#3">3</a>]  
 Searches along each landmark's patch for the best response and projects the new landmarks onto the shape model.

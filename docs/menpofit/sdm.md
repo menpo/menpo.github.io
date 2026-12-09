@@ -145,10 +145,9 @@ shapes, at the cost of the detail that a shape model with few components cannot 
 | Suffix | Regression |
 |:--|:--|
 | `Newton` | ridge regression (`IRLRegression`, penalty `alpha`): the usual choice |
-| `GaussNewton` | the Gauss-Newton form of the same regression (`IIRLRegression`) |
+| `GaussNewton` | the Gauss-Newton form of the same regression (`IIRLRegression`); the parametric-appearance classes spell it `GuassNewton` |
 | `PCRRegression` | principal component regression: the features are projected on their principal components before the regression |
-| `OptimalRegression` | multivariate regression with optimal reconstruction of the targets |
-| `OPPRegression` | multivariate regression with orthogonal Procrustes reconstruction of the targets |
+| `OPPRegression` | multivariate regression with orthogonal Procrustes reconstruction of the targets (`FullyParametricProjectOutOPP` for the fully parametric family) |
 
 All of them are used in the same way, with the same fitting results. This builds one of each family with a few training perturbations, only to show the names; train yours on far more
 (`n_perturbations`) and with real features:
@@ -173,7 +172,7 @@ for algorithm in variants:
 ```
 
 `SupervisedDescentFitter` is the general class: `sd_algorithm_cls` chooses between the non-parametric regressors (the landmarks are the regression target) and the parametric ones
-(the parameters of a shape model are), with Newton, Gauss-Newton, PCR (principal component regression) and optimal regression solvers:
+(the parameters of a shape model are), with Newton, Gauss-Newton, PCR (principal component regression) and OPP solvers:
 
 ```python
 from menpofit.sdm import SupervisedDescentFitter, NonParametricNewton
@@ -198,7 +197,7 @@ These are the settings of the example above; the numbers are from our test, on t
 | `patch_features` | `hellinger_vector_128_dsift` | One SIFT descriptor of 128 values per patch, Hellinger normalised: 8,704 features per sample, whatever the patch size. Plain `vector_128_dsift` fitted a close start much less well (0.046 against 0.019 from the ground truth moved by 4% of the face size). A holistic dense SIFT image (`holistic_features=fast_dsift`) with 5 x 5 patches gave 0.052 and 0.055 (from the shifted ground truth and from the detector's box) in our tests, and with 9 x 9 patches 0.100 and 0.079. |
 | `scales`, `patch_shape` | `(0.5, 0.5, 1.0, 1.0)`, 32 x 32 to 16 x 16 | One stage per scale: large patches at half the resolution, smaller ones at the full resolution. |
 | `n_iterations` | `4` | One level per stage. The total is shared out over the scales. |
-| `perturb_from_gt_bounding_box` | square box, noise of 20% on scale and 10% on translation | How the training starts are made. The regressors only learn to correct the errors they were trained on, so the perturbations should look like the starts you will fit from: with noise of 3% on the scale and 5% on the translation the fit from the detector's box ended at 0.098, with 10% and 10% at 0.040 and with 20% and 10% at 0.029; from the ground truth moved by 4% of the face size all three gave 0.018. The box of the detector is square, so the training box is made square. |
+| `perturb_from_gt_bounding_box` | square box, `noise_percentage=[0.2, 0, 0.1]`: scale times `1 ± 10%`, translation up to 10% of the box | How the training starts are made. The regressors only learn to correct the errors they were trained on, so the perturbations should look like the starts you will fit from: with noise of 3% on the scale and 5% on the translation the fit from the detector's box ended at 0.098, with 10% and 10% at 0.040 and with 20% and 10% at 0.029; from the ground truth moved by 4% of the face size all three gave 0.018. The box of the detector is square, so the training box is made square. |
 | `n_perturbations` | `20` | How many perturbed starts per training image. The regression needs many more samples than features. |
 | `alpha` | `200` (the default is `0.0001`) | The ridge penalty of `RegularizedSDM`. Choose it on held-out images; it depends on the features. With raw pixel patches the default over-fits (a mean error of 0.294 from a start of 0.047). |
 

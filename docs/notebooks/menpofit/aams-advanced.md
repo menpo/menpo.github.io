@@ -28,9 +28,7 @@ This notebook is structured in several short sections, each one explaining a dif
 
 1. Loading data
 2. Building and fitting AAMs with user-defined appearance features
-3. Fitting AAMs using different `LucasKanade` based algorithms.
-4. Patch-Based AAM building and fitting
-5. Fitting AAMs using `Menpo's` Supervised Descent (SD) framework
+3. Patch-Based AAM building and fitting
 
 Note that, in general, these sections are fairly detached from one another and the order in which they are listed bellow is not specifically relevant.
 
@@ -191,7 +189,7 @@ from menpowidgets import visualize_fitting_results
 visualize_fitting_results(fitting_results)
 ```
 
-## 4. Patch-Based AAM building and fitting
+## 3. Patch-Based AAM building and fitting
 
 +++
 
@@ -226,7 +224,7 @@ from menpowidgets import visualize_patch_aam
 visualize_patch_aam(patch_based_aam)
 ```
 
-The fitting of the trained Patch-Based AAM can use any of the algorithms of the `LucasKanadeAAMFitter` presented in the previous section as:
+The fitting of the trained Patch-Based AAM can use any of the algorithms of the `LucasKanadeAAMFitter` (see the [AAM page](../../menpofit/aam.md)) as:
 
 ```{code-cell}
 fitter = LucasKanadeAAMFitter(patch_based_aam, 

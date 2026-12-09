@@ -103,7 +103,7 @@ from menpofit.clm import GradientDescentCLMFitter, RegularisedLandmarkMeanShift
 fitter = GradientDescentCLMFitter(clm, gd_algorithm_cls=RegularisedLandmarkMeanShift, n_shape=[3, 12])
 ```
 
-Fitting a `GradientDescentCLMFitter` to an image is as simple as calling its `fit` method. Let's try it by fitting some images of the LFPW database test set!!!
+Fitting a `GradientDescentCLMFitter` to an image is as simple as calling its `fit_from_shape` (or `fit_from_bb`) method. Let's try it by fitting some images of the LFPW database test set!!!
 
 ```{code-cell}
 import menpo.io as mio

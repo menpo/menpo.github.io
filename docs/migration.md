@@ -17,8 +17,8 @@ breaks or behaves differently, and what to write instead. The full list of chang
 [menpo3d](https://menpo3d.readthedocs.io/en/latest/changelog.html) and
 [menpowidgets](https://menpowidgets.readthedocs.io/en/latest/changelog.html).
 
-The packages need each other at the matching versions: menpofit, menpo3d and menpowidgets require `menpo>=0.13`. All of them need
-Python 3.11 or newer.
+The packages need each other at the matching versions: menpofit and menpo3d require `menpo>=0.13`; use menpowidgets' next release
+with it. All of them need Python 3.11 or newer.
 
 ## PCA models are not modified any more
 
@@ -31,7 +31,12 @@ That is what makes it safe to share a trained model between fitters, and it is w
 | `model.trim_components(n)` (which trimmed in place) | `model.trim_components_inplace(n)`, or use the returned model of `trim_components(n)` |
 | `model.n_active_components` | `model.n_components` (the components that the model has) |
 | `model.components = array` (setter) | build a new model, or `model.trim_components(n)` |
-| `model.increment(...)` on `PCAModel` | build the model again, or use `PCAModel.increment`'s replacement (see the menpo changelog) |
+| `model.increment(...)` on `PCAModel` | `model.increment_inplace(samples, ...)` (the old `data` keyword of `PCAVectorModel` is `samples`) |
+| `model.project(vector=...)`, and `reconstruct`, `project_out`, `impute` of the linear models | the argument is `instance` |
+| `range(model.n_samples)` | `n_samples` is a `float` (a weighted count): use `int(model.n_samples)`. The constructors refuse `n_samples < 1`. |
+
+The results of `noise_variance()` (now the maximum likelihood estimate of Tipping and Bishop), whitening, `orthonormalize_against_inplace`
+and incremental PCA changed: see the menpo changelog.
 
 ```{warning}
 `trim_components(n)` used to change the model it was called on, and now returns the trimmed model instead. Old code that calls it and ignores the
@@ -65,6 +70,17 @@ print(hasattr(model, "trim_components_inplace"))
   as possible with the finer scales taking any remainder.
 * The ridge regressions of the supervised descent methods centre their data and leave the bias unpenalised, so the best `alpha` can
   differ from before.
+* `noise_percentage` of `noisy_shape_from_bounding_box` and `noisy_shape_from_shape` (and of training perturbations) is what its docs
+  say: with uniform noise `(s, r, t)` the scale is multiplied by `1 + U(-s/2, s/2)`, about the target. Perturbations and seeded starts
+  change.
+* `OptimalLinearRegression`, `NonParametricOptimalRegression` and `ParametricShapeOptimalRegression` are removed: use the PCR
+  classes. `IRLRegression.V` is removed.
+* `alpha2` of `IIRLRegression` and of the Gauss-Newton supervised descent algorithms defaults to `1e-4`.
+* Incrementing an SDM or a supervised-descent AAM raises `NotImplementedError`.
+* MAP fits weigh their priors by the AAM's held-out residual variance (`prior_weight=` overrides it).
+* `imosse`/`imccf` lose `n_ab`; the correlation filter experts' `auto_correlations`/`cross_correlations` are
+  `auto_spectral_energies`/`cross_spectral_energies`. `UnifiedAlgorithm` no longer takes `response_covariance`.
+* The costs of `ECC` and `GradientCorrelation` are one less the correlation, and a Lucas-Kanade fit has one cost per shape.
 * Fitting 3D Morphable Models moved here from menpo3d: `menpofit.morphable_model` (install `menpofit[3d]`). Its
   `MorphableModelFitter` takes an image as an AAM fitter does, with `fit_from_shape` and `fit_from_bb`.
 
@@ -117,7 +133,7 @@ A mask is an `Image` of one channel of `bool` pixels, and `Image` has the mask m
 |---|---|
 | `BooleanImage(mask_data)` | `Image(mask_data)` (a 2D `bool` array) |
 | `BooleanImage.init_blank(shape, fill=True)` | `Image.init_blank(shape, fill=True, dtype=bool)` |
-| `BooleanImage.init_from_pointcloud(pointcloud)` | `Image.init_from_pointcloud(pointcloud, fill=True, dtype=bool)`, then `constrain_to_pointcloud` |
+| `BooleanImage.init_from_pointcloud(pointcloud)` | `Image.init_from_pointcloud(pointcloud, group='g', fill=True, dtype=bool).constrain_to_landmarks('g')` |
 
 ## Landmark files import as a dictionary of groups
 

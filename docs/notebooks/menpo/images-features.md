@@ -58,7 +58,7 @@ breaking_bad.view(channels='all');
 
 +++
 
-The Dense Scale-Invariant Feature Transform (SIFT) features are very similar to HOG with the difference that the orientations histograms are computed with respect to each point’s dominant orientation. We employ the VLFeat implementation of dsift. The SIFT features extraction is as simple as:
+The Dense Scale-Invariant Feature Transform (SIFT) features are very similar to HOG with the difference that the orientations histograms are computed on a dense grid, upright (with no orientation per point). We employ the VLFeat implementation of dsift; a colour image is described on its greyscale. The SIFT features extraction is as simple as:
 
 ```{code-cell}
 from menpo.feature import dsift
@@ -77,7 +77,7 @@ print(dsift)
 
 +++
 
-The IGO (Image Gradient Orientations) features concatenate the `cos` and `sin` of the gradient orientation angles for each image pixel. The `cos` and `sin` can be computed either on the orientation angles or on both the angle and double angle of the pixel orientations.
+The IGO (Image Gradient Orientations) features concatenate the `sin` and `cos` of the gradient orientation angles for each image pixel. The `sin` and `cos` can be computed either on the orientation angles or on both the angle and double angle of the pixel orientations.
 
 +++
 
@@ -115,7 +115,7 @@ from menpo.feature import double_igo
 %time igo_img = double_igo(breaking_bad)
 ```
 
-With `double_angle=True`, there are now 12 channels (the angle and double angle of each of the `RGB` channels).
+With `double_angles=True` (the default of `double_igo`), there are now 12 channels (the angle and double angle of each of the `RGB` channels).
 
 ```{code-cell}
 igo_img.view(channels='all');

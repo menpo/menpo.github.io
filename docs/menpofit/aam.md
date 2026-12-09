@@ -196,10 +196,12 @@ This optimization can be solved by two approaches:
 <a id="lucas-kanade-fitting"></a>
 
 #### 3.1. Lucas-Kanade Optimization
-The Lucas-Kanade optimization belongs to the family of gradient-descent algorithms. In general, the existing gradient descent optimization techniques are categorized as: (1) _forward_ or _inverse_ depending on the direction of the motion parameters estimation and (2) _additive_ or _compositional_ depending on the way the motion parameters are updated. `menpofit` currently provides the **Forward-Compositional** and **Inverse-Compositional** version of five different algorithms. All these algorithms are iterative and the shape parameters are updated at each iteration in a compositional manner as
+The Lucas-Kanade optimization belongs to the family of gradient-descent algorithms. In general, the existing gradient descent optimization techniques are categorized as: (1) _forward_ or _inverse_ depending on the direction of the motion parameters estimation and (2) _additive_ or _compositional_ depending on the way the motion parameters are updated. `menpofit` currently provides the **Forward-Compositional** and **Inverse-Compositional** version of five different algorithms. All these algorithms are iterative and, for holistic and masked AAMs, the shape parameters are updated at each iteration in a compositional manner as
 $$
 \mathcal{W}(\mathbf{p})\leftarrow\mathcal{W}(\mathbf{p})\circ\mathcal{W}(\Delta\mathbf{p})^{-1}
 $$
+
+(A Linear AAM updates its parameters additively, and a Patch AAM moves its landmarks and fits its shape model to them.)
 
 Below we briefly present the Inverse-Compositional of each one of them, however the Forward-Compositional can be derived in a similar fashion.
 
@@ -332,7 +334,7 @@ The training procedure includes the following steps:
 
 1. _Shape Parameters Increments:_ Given the set of vectors $\mathbf{p}^{(k)}_{i,j}$, we formulate the set of shape parameters increments vectors $\Delta\mathbf{p}^{(k)}_{i,j} = {\mathbf{p}_i}^{* } - \mathbf{p}^{(k)}_{i,j},~\forall i=1,\ldots,N,~\forall j=1,\ldots,P$ and concatenate them in an $n\times NP$ matrix $\Delta\mathbf{P}^{(k)} = \big[\Delta\mathbf{p}^{(k)}_{1,1}~\cdots~\Delta\mathbf{p}^{(k)}_{N,P}\big]$.
 2. _Residuals:_ The next step is to compute the appearance feature vectors from the perturbed shape locations $\phi(\mathbf{t}_i, \mathbf{p}^{(k)}_{i,j}),~\forall i=1,\ldots,N,~\forall j=1,\ldots,P$. These vectors are then concatenated in a single $M\times NP$ matrix as $\Phi^{(k)} = \big[\phi(\mathbf{t}_1, \mathbf{p}^{(k)}_{1,1})~\cdots~\phi(\mathbf{t}_N, \mathbf{p}^{(k)}_{N,P})\big]$.
-3. _Regression Descent Directions:_ By using the previously above defined matrices, the training cost function takes the form $\arg\min_{\mathbf{R}^{(k)}}\big\lVert\Delta\mathbf{P}^{(k)} - \mathbf{R}^{(k)}\Phi^{(k)}\big\|^2$. The closed-form solution of the above least-squares problem is $\mathbf{R}^{(k)} = \Delta\mathbf{P}^{(k)} \big({\Phi^{(k)}}^{\mathsf{T}} \Phi^{(k)} \big)^{-1} {\Phi^{(k)}}^{\mathsf{T}}$.
+3. _Regression Descent Directions:_ By using the previously above defined matrices, the training cost function takes the form $\arg\min_{\mathbf{R}^{(k)}}\big\lVert\Delta\mathbf{P}^{(k)} - \mathbf{R}^{(k)}\Phi^{(k)}\big\|^2$. `menpofit` solves it as a ridge regression (penalty `alpha`, `0` by default) with a bias: on the centred matrices $\Delta\mathbf{P}^{(k)}_c$ and $\Phi^{(k)}_c$, $\mathbf{R}^{(k)} = \Delta\mathbf{P}^{(k)}_c {\Phi^{(k)}_c}^{\mathsf{T}} \big(\Phi^{(k)}_c {\Phi^{(k)}_c}^{\mathsf{T}} + \alpha\mathbf{I}\big)^{-1}$, and the bias, which is not penalised, makes the regression of the means exact.
 4. _Shape Parameters Update:_ The final step is to generate the new estimates of the shape parameters per training image as ${\mathbf{p}_{i,j}}^{(k+1)} = {\mathbf{p}_{i,j}}^{(k)} + \mathbf{R}^{(k)}\phi(\mathbf{t}_i, {\mathbf{p}_{i,j}}^{(k)})$, $\forall i=1,\ldots,N$ and $\forall j=1,\ldots,P$. After obtaining ${\mathbf{p}_{i,j}}^{(k+1)}$, steps 1-4 are repeated for the next cascade level.
 
 

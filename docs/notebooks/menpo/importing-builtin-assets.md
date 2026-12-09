@@ -27,7 +27,7 @@ import os
 os.listdir(str(data_dir))
 ```
 
-A convienience function is provided in the `io` package to make life easier. Note that it skips folders (e.g. `logos`).
+A convienience function is provided in the `io` package to make life easier.
 
 ```{code-cell}
 builtin_assets = mio.ls_builtin_assets()
@@ -41,7 +41,7 @@ einstein_path = mio.data_path_to('einstein.jpg')
 print('Einstein lives at {}'.format(einstein_path))
 ```
 
-The 6 `menpo.io` importing functions can be broken into two groups
+The `menpo.io` importing functions can be broken into two groups
 
 
 *Single asset importers*
@@ -50,6 +50,7 @@ The 6 `menpo.io` importing functions can be broken into two groups
 - `import_landmark_file`
 - `import_builtin_asset`
 - `import_pickle`
+- `import_video`
 
 
 *Multi asset importers*
@@ -57,6 +58,7 @@ The 6 `menpo.io` importing functions can be broken into two groups
 - `import_images`
 - `import_landmark_files`
 - `import_pickles`
+- `import_videos`
 
 +++
 
@@ -66,7 +68,7 @@ Let's start by seeing how the basic single importers work. How about provided im
 
 ```{code-cell}
 %matplotlib inline
-# builtin asset handles both images and meshes
+# builtin asset handles both images and landmark files
 takeo = mio.import_builtin_asset('takeo.ppm') 
 takeo.view();
 ```
