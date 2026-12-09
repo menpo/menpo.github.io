@@ -57,7 +57,7 @@ from menpofit.sdm import RegularizedSDM
 
 
 def perturbed_square_box(gt_box, example_box):
-    """The example box made square, with noise of 20% on its scale and 10% on its translation."""
+    """The example box made square, its scale times 1 ± 10% and its translation up to 10% of the box (noise_percentage 0.2, 0.1)."""
     lower, _ = example_box.bounds()
     edge = np.max(example_box.range())
     square = bounding_box(lower, lower + np.array((edge, edge)))
