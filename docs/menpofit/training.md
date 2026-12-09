@@ -24,7 +24,7 @@ All the methods implemented in `menpofit` are built in a **multi-scale** manner,
 In all our core classes, this is controlled using the following three parameters:
 
 **reference_shape** (`PointCloud`)  
-First, the size of the training images is normalized by rescaling them so that the scale of their ground truth shapes matches the scale of this reference shape. In case no reference shape is provided by the user, then the mean of the ground shapes is used. This step is essential in order to ensure consistency among the extracted features of the images.
+First, the size of the training images is normalized by rescaling them so that the scale of their ground truth shapes matches the scale of this reference shape. In case no reference shape is provided by the user, then the Procrustes mean of the ground truth shapes is used, in their mean orientation. This step is essential in order to ensure consistency among the extracted features of the images.
 
 **diagonal** (`int`)  
 This parameter is used to rescale the reference shape so that the diagonal of its bounding box matches the provided value. This rescaling takes place before normalizing the training images' size. Thus, this parameter controls the resolution of the model at the highest scale.
@@ -37,7 +37,7 @@ The multi-scale training pattern followed by all `menpofit` methods is summarize
 REQUIRE: images, shapes
 PARAMETERS: reference_shape, diagonal, scales
 1. IF reference_shape IS None:
-2.     reference_shape = mean_pointcloud(shapes)
+2.     reference_shape = procrustes_mean(shapes)
 3. reference_shape = reference_shape.rescale_to_diagonal(diagonal)
 4. scaled_images, scaled_shapes = rescale_to_reference_shape(images, shapes,
 5.                                                           reference_shape)

@@ -8,6 +8,7 @@ cyvlfeat = "Dense SIFT features (`menpo.feature.dsift`)"
 [menpofit]
 dlib = "`menpofit.dlib`: DlibERT and the dlib wrapper"
 fft = "Faster FFTs (pyFFTW) in `menpofit.math`"
+3d = "`menpofit.morphable_model`: fitting 3D Morphable Models (menpo3d, with OpenCV for the initial camera)"
 
 [menpodetect]
 opencv = "The OpenCV Haar cascade face and eye detectors"
