@@ -15,7 +15,7 @@ kernelspec:
 
 In Menpo, we provide an easy way to warp images that utilizes our set of Transform classes. If you want an overview of what Transforms we have in Menpo, go take a look at the Transforms notebooks.
 
-Warping in Menpo follows a simple set of rules. The idea is that, given an image, we wish to warp it into some sort of reference frame. This is most obviously illustrated by the example of warping a sample face in to the reference space of a deformable model. However, we need some way of approximating the placement of pixels from the input image to the reference space. This is where Transforms are used. The Transform defines how we map from input space to reference space.
+Warping in Menpo follows a simple set of rules. The idea is that, given an image, we wish to warp it into some sort of reference frame. This is most obviously illustrated by the example of warping a sample face in to the reference space of a deformable model. However, we need some way of approximating the placement of pixels from the input image to the reference space. This is where Transforms are used. The Transform maps each pixel position in the reference frame (the template) to the position in the input image that is sampled.
 
 To make everything more clear, lets take a look at some examples.
 
@@ -86,8 +86,8 @@ warped_takeo_to_lenna_tps = takeo.as_unmasked(copy=False).warp_to_mask(lenna.mas
 
 The parameters to the warp function are very simple:
 
-  - The `BooleanImage` mask that represents the output frame
-  - The `Transform` to apply that will dictate how pixel positions in the original coordinate system are mapped in to the reference frame.
+  - The mask (an `Image` of `bool` pixels) that represents the output frame
+  - The `Transform` from the reference frame back to the image: it maps each pixel position of the output frame to the position in the original image that is sampled.
 
 ```{code-cell}
 %matplotlib inline
@@ -114,7 +114,7 @@ Naturally, we can also perform the warp in the opposite direction!
 
 ```{code-cell}
 warped_lenna_to_takeo_pwa = lenna.as_unmasked(copy=False).warp_to_mask(takeo.mask, pwa_takeo_to_lenna)
-warped_lenna_to_takeo_tps = lenna.as_unmasked(copy=False).warp_to_mask(takeo.mask, pwa_takeo_to_lenna)
+warped_lenna_to_takeo_tps = lenna.as_unmasked(copy=False).warp_to_mask(takeo.mask, tps_takeo_to_lenna)
 ```
 
 ```{code-cell}

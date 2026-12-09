@@ -101,7 +101,7 @@ print(src_1_similarity.source)
 print(np.all(src_1 == src_1_similarity.source))
 ```
 
-The target of this object was set in the first iteration of the algorithm to the mean of all the sources:
+Its target is the final target of the analysis: the mean of the aligned sources (the iteration starts from the first source, scaled to the sources' mean size), turned to the sources' mean orientation:
 
 ```{code-cell}
 print(src_1_similarity.target)
@@ -147,7 +147,7 @@ import menpo.io as mio
 shapes = [s['PTS'] for s in mio.import_landmark_files(path_to_lfpw / 'trainset' / '*.pts', verbose=True)]
 ```
 
-We can visualize them using the `visualize_pointclouds` widget.
+We can visualize them using the `visualize_shapes_2d` widget.
 
 ```{code-cell}
 from menpowidgets import visualize_shapes_2d

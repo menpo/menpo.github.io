@@ -18,7 +18,7 @@ import numpy as np
 from menpo.transform import PiecewiseAffine
 ```
 
-We build a `PiecewiseAffine` by supplying two sets of points and a shared triangle list
+We build a `PiecewiseAffine` by supplying two sets of points. A `PointCloud` source is triangulated (Delaunay); pass a `TriMesh`, such as `src` below, to choose the triangles
 
 ```{code-cell}
 from menpo.shape import TriMesh, PointCloud

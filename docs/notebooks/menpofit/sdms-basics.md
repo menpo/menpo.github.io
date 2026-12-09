@@ -128,7 +128,7 @@ for i in mio.import_images(path_to_lfpw / 'testset' / '*.png', max_images=5, ver
 
 Note that for the purpose of this simple fitting demonstration we will just fit the first 5 images of the LFPW test set.
 
-Fitting a SDM to an image is as simple as calling its `fit` method:
+Fitting a SDM to an image is as simple as calling its `fit_from_shape` (or `fit_from_bb`) method:
 
 ```{code-cell}
 :tags: [remove-output, record-fit]

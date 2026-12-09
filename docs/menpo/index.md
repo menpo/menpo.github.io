@@ -36,7 +36,7 @@ img = mio.import_image('foo.png')
 if img.n_channels != 1:
   img = img.as_greyscale()
 
-img.landmarks['face'] = mio.import_landmark_file('face.pts')
+img.landmarks['face'] = mio.import_landmark_file('face.pts', group='PTS')
 
 # objects return copies rather than mutating self, so we can chain calls
 img = (img.crop_to_landmarks(group='face', boundary=10)

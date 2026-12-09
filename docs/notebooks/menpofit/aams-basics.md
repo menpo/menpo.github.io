@@ -184,7 +184,7 @@ from menpofit.aam import LucasKanadeAAMFitter
 fitter = LucasKanadeAAMFitter(aam, n_shape=0.9, n_appearance=0.9)
 ```
 
-The previous cell has created a `LucasKanadeAAMFitter` that will fit images using 90% of the variance present on the AAM's shape and appearance models and that will use the default `LucasKanade` algorithm for fitting AAMs.
+The previous cell has created a `LucasKanadeAAMFitter` that will fit images using 90% of the variance present on the AAM's shape and appearance models and that will use the default algorithm for fitting AAMs, `WibergInverseCompositional`.
 
 +++
 
@@ -230,11 +230,11 @@ for i in test_images:
 ```{recorded-output} fit
 ```
 
-`Menpo`'s `Fitter` objects save the result of their fittings using Menpo's `FittingResult` objects. Being a `Fitter` object itself, the `LucasKanadeAAMFitter` is no exception to the rule and, consequently, the result obtained by executing the previous cell is a list of `FittingResult` objects.
+`menpofit`'s fitters return their results as result objects: a `LucasKanadeAAMFitter` returns a `MultiScaleParametricIterativeResult` (`menpofit.result`), so the previous cell made a list of them.
 
-`FittingResult` objects are core `Menpo` objects that allow the user to print, visualize and analyse the results produced by `Fitter` objects. Like all `Menpo`'s core objects `FittingResult` are printable. Note that, they were printed inside of the previous fitting  loop in order to display the final fitting error for each fitted image.
+Result objects allow the user to print, visualize and analyse the results produced by the fitters, and they are printable. Note that, they were printed inside of the previous fitting  loop in order to display the final fitting error for each fitted image.
 
-Apart from being printable, `FittingResult` objects also allow the user to quickly visualize the initial shape from which the fitting algorithm started from and the final fitting result:
+Apart from being printable, result objects also allow the user to quickly visualize the initial shape from which the fitting algorithm started from and the final fitting result:
 
 ```{code-cell}
 fr = fitting_results[1]
@@ -257,7 +257,7 @@ from menpowidgets import visualize_fitting_results
 visualize_fitting_results([fr])
 ```
 
-Again, there exist a `menpofit` IPython Notebook widget that facilitates the visualization of `FittingResult`.
+Again, there exist a `menpofit` IPython Notebook widget that facilitates the visualization of fitting results.
 
 ```{code-cell}
 from menpowidgets import visualize_fitting_results

@@ -353,7 +353,7 @@ from menpowidgets import view_widget
 view_widget(tree)
 ```
 
-This basically calls `visualize_pointclouds()` widget, which can accept a list of different PointGraphs. For example:
+This basically calls the `visualize_shapes_2d()` widget, which can accept a list of different PointGraphs. For example:
 
 ```{code-cell}
 from menpowidgets import visualize_shapes_2d

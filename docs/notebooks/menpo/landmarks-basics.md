@@ -87,7 +87,7 @@ viewer = img.view_landmarks(group='PTS', marker_face_colour='r', marker_edge_col
 img.view_landmarks(group='translated_landmarks', figure_id=viewer.figure_id, marker_face_colour='g', marker_edge_colour='k');
 ```
 
-The image above clearly shows two seperate sets of landmarks, and the legend shows their relative colours on the right of the image.
+The image above clearly shows two seperate sets of landmarks.
 
 As a sanity check, let's check that there are now two group labels on our image!
 
@@ -142,7 +142,6 @@ There are a couple of things to note here:
   - You access semantic labels using the ``*_label()`` methods on a ``LabelledPointUndirectedGraph`` instance
   - The new semantic labels are defined as lists of indexes into the ``LabelledPointUndirectedGraph`` object. Therefore, each set of semantic labels can have many indexes.
   - The ``LabelledPointUndirectedGraph`` can contain as many sets of semantic labels as needed
-  - The semantic labels are prefixed with the group label
   
 Since we provide a list of indices, we could define a new set of semantic labels for the points on the left and right seperately!
 
@@ -221,7 +220,7 @@ We can now view the entire group, containing all semantic labels that seperate p
 img.landmarks['face_ibug_68'].view();
 ```
 
-Notice that viewing the landmark group itself directly from the manager does not view the object behind it. Also note that the landmarks are incorrectly rotated because the group does not know that its landmarks are actually within the image domain, where the axes are different. To view a particular group we can use the ``group`` kwarg of the ``view_landmarks`` method as follows:
+Notice that viewing the landmark group itself directly from the manager does not show the image behind it. To view a particular group we can use the ``group`` kwarg of the ``view_landmarks`` method as follows:
 
 ```{code-cell}
 # View a particular group

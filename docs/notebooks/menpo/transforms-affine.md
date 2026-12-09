@@ -58,11 +58,11 @@ Let's try applying a ``Translation`` to an ``Image``.
 
 ```{code-cell}
 %matplotlib inline
-from menpo.image import BooleanImage
+from menpo.image import Image
 
 small_2d_translation = Translation([-50, 50])
 
-translated_image = image.warp_to_mask(BooleanImage.init_blank([100, 100]), small_2d_translation)
-# Notice it is now centered around (-4.5, 5.5)
+translated_image = image.warp_to_mask(Image.init_blank([100, 100], fill=True, dtype=bool), small_2d_translation)
+# the warp samples the image at the translated positions, so the content moves by (+50, -50)
 translated_image.view();
 ```

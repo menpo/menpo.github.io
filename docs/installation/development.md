@@ -36,11 +36,14 @@ The other packages depend on `menpo`. To work on, for example, `menpofit` agains
 ```bash
 MPLBACKEND=Agg pytest          # the tests live inside the package
 ruff format --check && ruff check
+mypy menpo                     # every function is annotated: one without annotations fails
+ty check --error-on-warning --python-version 3.X   # a second type checker, X as in your environment
 ```
 
-Continuous integration runs the same checks on Linux, macOS and Windows for every pull request.
+Continuous integration runs the same checks on Linux, macOS and Windows, with Python 3.11 and 3.15, for every pull request.
 
 ## 4. Open a pull request
 
 Create a branch from `master`, commit, push it to your fork and open a pull request against
-`menpo/menpo`. Add a line to `docs/source/changelog.rst` in the repository for user-visible changes.
+`menpo/menpo`. Describe user-visible changes (and how to migrate, for a breaking one) in the pull request description; maintainers write the
+changelog entry when they release.

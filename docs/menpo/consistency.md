@@ -45,7 +45,7 @@ t = menpo.transform.Translation([0, 5])
 
 And then expect to use it to warp an image:
 ```python
-img.warp_to(reference_shape, t)
+img.warp_to_shape(img.shape, t)
 ```
 
 and then some spatial data related to the image:

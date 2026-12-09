@@ -35,8 +35,8 @@ The final shape of the fitting procedure.
 **result.initial\_shape**  
 The initial shape of the fitting procedure that was provided by the user.
 
-**result.reconstructed\_initial\_shape**  
-The reconstruction of the initial shape that was used to initialise the fitting procedure. It only applies for `MultiScaleParametricIterativeResult`.
+**result.reconstructed\_initial\_shapes**  
+The reconstruction of the initial shape at each scale, from which the fitting procedure started at that scale. It only applies for `MultiScaleParametricIterativeResult`.
 
 **result.image**  
 The image on which the fitting procedure was applied.
@@ -47,8 +47,8 @@ The ground truth shape associated to the image.
 **result.shapes**  
 The `list` of shapes acquired at each fitting iteration. It only applies on `MultiScaleNonParametricIterativeResult` and `MultiScaleParametricIterativeResult`.
 
-**result.costs()**  
-The cost values per iteration, if they were computed during fitting.
+**result.costs**  
+The cost of each shape in `result.shapes` (`None` unless the fit was given `return_costs=True`).
 
 Also, a result can compute some error metrics, in case the `gt_shape` of the image exists:
 

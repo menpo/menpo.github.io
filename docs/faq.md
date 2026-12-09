@@ -41,7 +41,7 @@ Frequently Asked Questions (FAQ)
 The Menpo Project is under the 3-clause BSD license which can be found
 [here](https://github.com/menpo/menpo/blob/master/LICENSE.txt). This means
 that you are free to use Menpo Project's packages (`menpo`, `menpofit`, `menpo3d` and `menpowidgets`) in commercial products as long as you retain
-our copyright notice and do not use the *Imperial College London* name to promote your product.
+our copyright notice and do not use the names of the copyright holder (the Menpo Developers) or its contributors to promote your product.
 The license of `menpodetect` is subject to the licenses of the packages that are wrapped.
 Please see the [Menpo Team](team.md) for a list of contributors.
 
