@@ -1,9 +1,9 @@
 {
   "fit": {
-    "hash": "417db352c7e7a269",
+    "hash": "5560544295352317",
     "outputs": [
       {
-        "text": "mean initial error: 0.0469   mean final error: 0.0433",
+        "text": "mean initial error: 0.0469   mean final error: 0.0443",
         "type": "text"
       }
     ]

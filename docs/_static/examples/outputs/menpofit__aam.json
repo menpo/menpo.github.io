@@ -3,7 +3,7 @@
     "hash": "a312756f9177436a",
     "outputs": [
       {
-        "text": "Fitting result of 68 landmark points.\nInitial error: 0.2087\nReconstructed initial error: 0.2087\nFinal error: 0.0945",
+        "text": "Fitting result of 68 landmark points.\nInitial error: 0.2087\nReconstructed initial error: 0.2086\nFinal error: 0.0921",
         "type": "text"
       },
       {
@@ -25,7 +25,7 @@
     "hash": "f9cd1852cabce925",
     "outputs": [
       {
-        "text": "Fitting result of 68 landmark points.\nInitial error: 0.1727\nReconstructed initial error: 0.1726\nFinal error: 0.0807",
+        "text": "Fitting result of 68 landmark points.\nInitial error: 0.1724\nReconstructed initial error: 0.1723\nFinal error: 0.0791",
         "type": "text"
       }
     ]
@@ -52,7 +52,7 @@
     "hash": "4c7ee11f98a8f165",
     "outputs": [
       {
-        "text": "Patch-based Active Appearance Model\n - Images scaled to diagonal: 150.00\n - No image warping performed\n - Scales: [0.5, 1.0]\n   - Scale 0.5\n     - Holistic feature: dsift\n     - Appearance model class: PCAModel\n       - 150 appearance components\n     - Shape model class: OrthoPDM\n       - 20 shape components\n       - 4 similarity transform parameters\n     - Patch shape: (15, 15)\n   - Scale 1.0\n     - Holistic feature: dsift\n     - Appearance model class: PCAModel\n       - 150 appearance components\n     - Shape model class: OrthoPDM\n       - 20 shape components\n       - 4 similarity transform parameters\n     - Patch shape: (23, 23)\nSupervised Descent Method\n - Regression performed using the AppearanceWeightsNewton algorithm\n   - Regression class: IRLRegression\n - Perturbations generated per shape: 10\n - Custom perturbation scheme used: False\n - Scales: [0.5, 1.0]\n   - Scale 0.5\n     - 2 iterations\n   - Scale 1.0\n     - 2 iterations\n\nmean initial error: 0.0564   mean final error: 0.0379",
+        "text": "Patch-based Active Appearance Model\n - Images scaled to diagonal: 150.00\n - No image warping performed\n - Scales: [0.5, 1.0]\n   - Scale 0.5\n     - Holistic feature: dsift\n     - Appearance model class: PCAModel\n       - 150 appearance components\n     - Shape model class: OrthoPDM\n       - 20 shape components\n       - 4 similarity transform parameters\n     - Patch shape: (15, 15)\n   - Scale 1.0\n     - Holistic feature: dsift\n     - Appearance model class: PCAModel\n       - 150 appearance components\n     - Shape model class: OrthoPDM\n       - 20 shape components\n       - 4 similarity transform parameters\n     - Patch shape: (23, 23)\nSupervised Descent Method\n - Regression performed using the AppearanceWeightsNewton algorithm\n   - Regression class: IRLRegression\n - Perturbations generated per shape: 10\n - Custom perturbation scheme used: False\n - Scales: [0.5, 1.0]\n   - Scale 0.5\n     - 2 iterations\n   - Scale 1.0\n     - 2 iterations\n\nmean initial error: 0.0560   mean final error: 0.0350",
         "type": "text"
       }
     ]

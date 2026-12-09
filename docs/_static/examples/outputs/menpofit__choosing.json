@@ -1,9 +1,9 @@
 {
   "compare": {
-    "hash": "eb91105a7d43e908",
+    "hash": "5e8facc5be901896",
     "outputs": [
       {
-        "text": "AAM   trained in   26 s\nSDM   trained in  491 s\nCLM   trained in  321 s\nAPS   trained in  160 s\nfaces: 6 from a shifted ground truth, 6 from the detector's box\nmodel   shifted        ->  detector        ->   sec/face\nAAM      0.0469    0.0281    0.1905    0.0431       0.63\nSDM      0.0469    0.0186    0.1817    0.0288       0.03\nCLM      0.0469    0.0322    0.1905    0.0365       0.09\nAPS      0.0469    0.0433    0.1817    0.1518       0.02",
+        "text": "AAM   trained in   28 s\nSDM   trained in  458 s\nCLM   trained in   64 s\nAPS   trained in  260 s\nfaces: 6 from a shifted ground truth, 6 from the detector's box\nmodel   shifted        ->  detector        ->   sec/face\nAAM      0.0469    0.0269    0.1902    0.0497       0.31\nSDM      0.0469    0.0194    0.1813    0.0246       0.05\nCLM      0.0469    0.0311    0.1902    0.0372       0.30\nAPS      0.0469    0.0443    0.1813    0.1611       0.01",
         "type": "text"
       }
     ]
