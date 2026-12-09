@@ -16,12 +16,12 @@ kernelspec:
 
 | If you ... | use | because |
 |:--|:--|:--|
-| want an accurate fit that rarely fails, and have a few hundred annotated images | an [SDM](sdm.md) (`RegularizedSDM`) | in the small test below it had the lowest error from both starts (0.019 from a close start, 0.029 from the box of a detector) and a fit takes 0.03 s, about twenty times less than the AAM. On the 300-W test sets (502 faces, from the boxes of OpenCV's detector) an SDM and an AAM trained on the same 3,283 images had the same median error (0.025), but 99% of the faces of the SDM were fitted to below 0.1, against 91 to 94% for the AAM (normalised by the inter-ocular distance, the mean errors were 5.0% and 5.4% against 5.7% and 7.5%). It needs its features and training starts chosen for the task (the SDM trained from wide noise on a tight box had a median error of 0.10 to 0.15 there), which the [SDM page](sdm.md) explains |
-| want a model of the appearance of the face, or a good fit from a detector's box with a model that can synthesise faces | an [AAM](aam.md) (`HolisticAAM` with Lucas-Kanade) | it reduced the error of the detector's box about fourfold (0.19 to 0.043), and its appearance model generates faces |
-| want a fit from a detector's box that is close to the AAM and faster | a [CLM](clm.md) | 0.19 to 0.037 in 0.09 s |
+| want an accurate fit that rarely fails, and have a few hundred annotated images | an [SDM](sdm.md) (`RegularizedSDM`) | in the small test below it had the lowest error from both starts (0.019 from a close start, 0.025 from the box of a detector) and a fit takes 0.05 s, about six times less than the AAM. On the 300-W test sets (502 faces, from the boxes of OpenCV's detector) an SDM and an AAM trained on the same 3,283 images had the same median error (0.025), but 99% of the faces of the SDM were fitted to below 0.1, against 91 to 94% for the AAM (normalised by the inter-ocular distance, the mean errors were 5.0% and 5.4% against 5.7% and 7.5%). It needs its features and training starts chosen for the task, which the [SDM page](sdm.md) explains |
+| want a model of the appearance of the face, or a good fit from a detector's box with a model that can synthesise faces | an [AAM](aam.md) (`HolisticAAM` with Lucas-Kanade) | it reduced the error of the detector's box about fourfold (0.19 to 0.050), and its appearance model generates faces |
+| want a fit from a detector's box without a model of the whole face's appearance | a [CLM](clm.md) | 0.19 to 0.037 in 0.3 s, a little better than the AAM in this test |
 | need a millisecond fit and can install `dlib` | [ERT](ert.md) (`DlibERT`) | a fast cascade of regression trees (not tested here, dlib is optional) |
 | already have a good initial shape (tracking: the previous frame) | an [SDM](sdm.md), an [AAM](aam.md) or a [CLM](clm.md); an [ATM](atm.md) when you have a template of the object | they all improved the shifted start (0.047) to 0.02 to 0.03 in the test; ATM needs a template that looks like the target |
-| want a prior over the relations between landmarks | [APS](aps.md) | it models them with a graph; in this test it refined a good start a little and did not recover from a loose box |
+| want a prior over the relations between landmarks | [APS](aps.md) | it models them with a graph; in this test it refined a good start a little (0.047 to 0.044) and did not recover from a loose box |
 | are not working with faces | any of them | the models do not depend on the object; give them your landmarks |
 
 Two things matter more than the choice of model. First, **the initialisation**: an AAM started from the ground truth shifted by 4% of the face and one started from a detector's box are different problems (see [Fitting](fitting.md)). Second, **the training data**: a model fits well the kind of faces it has been trained on.
@@ -57,11 +57,11 @@ from menpofit.sdm import RegularizedSDM
 
 
 def perturbed_square_box(gt_box, example_box):
-    """The example box made square, its scale times 1 ± 10% and its translation up to 10% of the box (noise_percentage 0.2, 0.1)."""
+    """The example box made square, its scale times 1 ± 20% and its translation up to 20% of the box (noise_percentage 0.4, 0.2)."""
     lower, _ = example_box.bounds()
     edge = np.max(example_box.range())
     square = bounding_box(lower, lower + np.array((edge, edge)))
-    return noisy_shape_from_bounding_box(gt_box, square, noise_percentage=[0.2, 0, 0.1])
+    return noisy_shape_from_bounding_box(gt_box, square, noise_percentage=[0.4, 0, 0.2])
 
 
 def shifted(shape, seed, proportion=0.04):
@@ -136,8 +136,8 @@ aps = train('APS', lambda: GenerativeAPS(training_images, group='PTS',
                                          diagonal=100, scales=(0.5, 1.0), patch_shape=(17, 17),
                                          max_shape_components=25, n_appearance_components=150))
 fitter = GaussNewtonAPSFitter(aps, n_shape=[3, 12], weight=200.)
-rows.append(evaluate('APS', lambda i, s, **k: fitter.fit_from_shape(i, s, max_iters=30, **k),
-                     lambda i, b, **k: fitter.fit_from_bb(i, b, max_iters=30, **k)))
+rows.append(evaluate('APS', lambda i, s, **k: fitter.fit_from_shape(i, s, max_iters=10, **k),
+                     lambda i, b, **k: fitter.fit_from_bb(i, b, max_iters=10, **k)))
 
 print()
 print("faces: {} from a shifted ground truth, {} from the detector's box".format(len(test_images), len(detected)))
