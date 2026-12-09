@@ -81,6 +81,12 @@ print(hasattr(model, "trim_components_inplace"))
 * `imosse`/`imccf` lose `n_ab`; the correlation filter experts' `auto_correlations`/`cross_correlations` are
   `auto_spectral_energies`/`cross_spectral_energies`. `UnifiedAlgorithm` no longer takes `response_covariance`.
 * The costs of `ECC` and `GradientCorrelation` are one less the correlation, and a Lucas-Kanade fit has one cost per shape.
+* A CLM pickled before this release still fits, but can't be incremented: its correlation filters' `sXX` is now a dense array.
+* The Lucas-Kanade residuals take a linearisation: `steepest_descent_images(linearisation, dW_dp)` and
+  `steepest_descent_update(sdi, linearisation, image, template)`. `Residual.gradient(image)` no longer takes `forward`.
+* Overriding methods take the same keywords as the method they override: `compose_after_from_vector_inplace(vector=...)` (was
+  `delta`), `LinearOrthoMDTransform.set_target(new_target=...)` (was `target`) and `steepest_descent_images(..., dW_dp=...)`
+  (was `dw_dp`). Only calls that pass these by keyword change.
 * Fitting 3D Morphable Models moved here from menpo3d: `menpofit.morphable_model` (install `menpofit[3d]`). Its
   `MorphableModelFitter` takes an image as an AAM fitter does, with `fit_from_shape` and `fit_from_bb`.
 
