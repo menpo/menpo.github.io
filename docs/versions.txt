@@ -1,0 +1,8 @@
+# The releases the site documents and tests: every code sample runs against exactly these.
+# The releases workflow (docs/_tools/bump_versions.py) moves a pin when a newer release is on PyPI.
+menpo==0.13.0
+menpofit==0.9.0
+menpo3d==0.11.0
+menpowidgets==0.6.1
+menpodetect==0.7.2
+cyvlfeat==0.8.3

@@ -1,9 +1,0 @@
-# The packages the site documents, installed with `pip install --no-deps -r docs/requirements-packages.txt`.
-# These are the 0.13 release candidates (the PCA API of menpo #901 and the packages that use it), until the
-# releases are published. The install page, versions and extras are read from their metadata, so the build
-# always describes exactly what is installed here.
-menpo==0.13.0rc7
-menpofit==0.9.0rc3
-menpowidgets==0.6.1rc2
-menpodetect==0.7.2rc2
-menpo3d==0.11.0rc2

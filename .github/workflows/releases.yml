@@ -24,10 +24,11 @@ jobs:
       - run: pip install packaging
       - id: bump
         run: |
-          python docs/_tools/bump_versions.py | tee changes.txt
+          # the summary goes outside the checkout: a pull request is opened only when versions.txt changed
+          python docs/_tools/bump_versions.py | tee "$RUNNER_TEMP/changes.txt"
           {
             echo 'changes<<EOF'
-            cat changes.txt
+            cat "$RUNNER_TEMP/changes.txt"
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@v7

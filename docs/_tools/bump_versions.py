@@ -37,9 +37,6 @@ def latest_release(name):
 
 
 def main(argv):
-    if not VERSIONS.exists():
-        print("docs/versions.txt does not exist: the site is still built from development branches.")
-        return 0
     lines, changes = [], []
     for line in VERSIONS.read_text().splitlines():
         match = PIN.match(line)
