@@ -1,9 +1,9 @@
 {
   "fit": {
-    "hash": "a52a40bce771d966",
+    "hash": "e39a1aaca2ca7b6b",
     "outputs": [
       {
-        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0681\nReconstructed initial error: 0.0691\nFinal error: 0.0124",
+        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0274\nReconstructed initial error: 0.0307\nFinal error: 0.0125",
         "type": "text"
       }
     ]

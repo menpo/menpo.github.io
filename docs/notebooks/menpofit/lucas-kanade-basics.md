@@ -69,7 +69,10 @@ In `Menpo`, LK fitters can be fitted to images by creating `Fitter` objects arou
 Fitting a `LucasKanadeFitter` to an image is as simple as calling its `fit_from_bb` method. We will attempt to fit the cropped template we created earlier onto a perturbed version of the original image.
 
 ```{code-cell}
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 gt_bb = takeo.landmarks['bounding_box']
 # generate perturbed bounding box

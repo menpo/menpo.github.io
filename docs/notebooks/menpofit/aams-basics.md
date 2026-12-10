@@ -207,7 +207,10 @@ Note that for the purpose of this simple fitting demonstration we will just fit 
 
 ```{code-cell}
 :tags: [remove-output, record-fit]
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 fitting_results = []
 
@@ -229,6 +232,8 @@ for i in test_images:
 
 ```{recorded-output} fit
 ```
+
+Most fits end well below their start. A start that is already about as close as the model can fit, such as the first one here, can end slightly worse: the fit stops at what the model can represent.
 
 `menpofit`'s fitters return their results as result objects: a `LucasKanadeAAMFitter` returns a `MultiScaleParametricIterativeResult` (`menpofit.result`), so the previous cell made a list of them.
 
