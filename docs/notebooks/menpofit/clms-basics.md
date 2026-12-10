@@ -133,8 +133,8 @@ fitting_results = []
 
 for i in test_images:
     gt_s = i.landmarks['PTS']
-    # generate perturbed landmarks
-    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box())
+    # perturbed landmarks: scale 1 ± 5%, rotation up to 18°, translation up to 10% of the box
+    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box(), noise_percentage=0.1)
     # fit image
     fr = fitter.fit_from_shape(i, s, max_iters=20, gt_shape=gt_s) 
     fitting_results.append(fr)
@@ -145,8 +145,6 @@ for i in test_images:
 
 ```{recorded-output} fit
 ```
-
-Starts that are already about as close as the model can fit, such as the first and the third here, can end worse: the fit stops at what the shape model and the patch experts can represent.
 
 ```{code-cell}
 from menpowidgets import visualize_fitting_results

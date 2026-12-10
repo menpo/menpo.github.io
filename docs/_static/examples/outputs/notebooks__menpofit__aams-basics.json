@@ -1,9 +1,9 @@
 {
   "fit": {
-    "hash": "dba77220595e612b",
+    "hash": "03afad061b8fdd45",
     "outputs": [
       {
-        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0258\nReconstructed initial error: 0.0308\nFinal error: 0.0264\nFitting result of 68 landmark points.\nInitial error: 0.0391\nReconstructed initial error: 0.0411\nFinal error: 0.0189\nFitting result of 68 landmark points.\nInitial error: 0.0305\nReconstructed initial error: 0.0349\nFinal error: 0.0269\nFitting result of 68 landmark points.\nInitial error: 0.0735\nReconstructed initial error: 0.0741\nFinal error: 0.0314\nFitting result of 68 landmark points.\nInitial error: 0.0535\nReconstructed initial error: 0.0567\nFinal error: 0.0328",
+        "text": "Fitting result of 68 landmark points.\nInitial error: 0.0517\nReconstructed initial error: 0.0536\nFinal error: 0.0265\nFitting result of 68 landmark points.\nInitial error: 0.0781\nReconstructed initial error: 0.0789\nFinal error: 0.0180\nFitting result of 68 landmark points.\nInitial error: 0.0612\nReconstructed initial error: 0.0642\nFinal error: 0.0263\nFitting result of 68 landmark points.\nInitial error: 0.1467\nReconstructed initial error: 0.1455\nFinal error: 0.0650\nFitting result of 68 landmark points.\nInitial error: 0.1070\nReconstructed initial error: 0.1087\nFinal error: 0.0260",
         "type": "text"
       }
     ]
