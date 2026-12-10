@@ -80,6 +80,7 @@ def perturbed_square_box(gt_box, example_box):
     return noisy_shape_from_bounding_box(gt_box, square, noise_percentage=[0.4, 0, 0.2])
 
 
+np.random.seed(0)  # the same training starts on every run
 # four stages: each is a regression with its own scale and patch size, from a large patch
 # at half the resolution to a small one at the full resolution
 fitter = RegularizedSDM(
@@ -133,6 +134,8 @@ Fitting a SDM to an image is as simple as calling its `fit_from_shape` (or `fit_
 ```{code-cell}
 :tags: [remove-output, record-fit]
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 fitting_results = []
 

@@ -121,7 +121,10 @@ visualize_images([test_image])
 
 ```{code-cell}
 :tags: [remove-output, record-fit]
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 # obtain groubnd truth (original) landmarks
 gt_s = test_image.landmarks['PTS']

@@ -124,7 +124,10 @@ Note that for the purpose of this simple fitting demonstration we will just fit 
 
 ```{code-cell}
 :tags: [remove-output, record-fit]
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 fitting_results = []
 
@@ -142,6 +145,8 @@ for i in test_images:
 
 ```{recorded-output} fit
 ```
+
+Starts that are already about as close as the model can fit, such as the first and the third here, can end worse: the fit stops at what the shape model and the patch experts can represent.
 
 ```{code-cell}
 from menpowidgets import visualize_fitting_results

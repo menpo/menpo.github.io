@@ -160,7 +160,10 @@ fitter = LucasKanadeAAMFitter(aam, n_shape=[6, 12], n_appearance=0.5)
 
 ```{code-cell}
 :tags: [remove-output, record-holisticfit]
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 fitting_results = []
 
@@ -180,6 +183,8 @@ for i in test_images:
 
 ```{recorded-output} holisticfit
 ```
+
+A start that is already about as close as the model can fit, such as the first one here, can end slightly worse: the fit stops at what the model can represent.
 
 Let's have a look at the fitting results:
 
@@ -234,7 +239,10 @@ fitter = LucasKanadeAAMFitter(patch_based_aam,
 
 ```{code-cell}
 :tags: [remove-output, record-patchfit]
+import numpy as np
 from menpofit.fitter import noisy_shape_from_bounding_box
+
+np.random.seed(0)  # the same random starts on every run
 
 fitting_results = []
 
