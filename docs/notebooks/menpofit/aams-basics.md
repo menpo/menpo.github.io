@@ -219,8 +219,8 @@ for i in test_images:
     # obtain ground truth (original) landmarks
     gt_s = i.landmarks['PTS']
     
-    # generate initialization shape
-    initial_s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box())
+    # generate initialization shape: scale 1 ± 5%, rotation up to 18°, translation up to 10% of the box
+    initial_s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box(), noise_percentage=0.1)
     
     # fit image
     fr = fitter.fit_from_shape(i, initial_s, gt_shape=gt_s)
@@ -232,8 +232,6 @@ for i in test_images:
 
 ```{recorded-output} fit
 ```
-
-Most fits end well below their start. A start that is already about as close as the model can fit, such as the first one here, can end slightly worse: the fit stops at what the model can represent.
 
 `menpofit`'s fitters return their results as result objects: a `LucasKanadeAAMFitter` returns a `MultiScaleParametricIterativeResult` (`menpofit.result`), so the previous cell made a list of them.
 

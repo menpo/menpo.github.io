@@ -171,8 +171,8 @@ for i in test_images:
     # obtain original landmarks
     gt_s = i.landmarks['PTS']
     
-    # generate perturbed landmarks
-    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box())
+    # perturbed landmarks: scale 1 ± 5%, rotation up to 18°, translation up to 10% of the box
+    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box(), noise_percentage=0.1)
     
     # fit image
     fr = fitter.fit_from_shape(i, s, gt_shape=gt_s) 
@@ -184,7 +184,7 @@ for i in test_images:
 ```{recorded-output} holisticfit
 ```
 
-A start that is already about as close as the model can fit, such as the first one here, can end slightly worse: the fit stops at what the model can represent.
+This holistic AAM, with its custom feature and half of the appearance variance, converges from some of these starts only: its fits of the faces that start furthest away end close to where they started. The patch-based AAM below is fitted from the same starts.
 
 Let's have a look at the fitting results:
 
@@ -250,8 +250,8 @@ for i in test_images:
     # obtain original landmarks
     gt_s = i.landmarks['PTS']
     
-    # generate perturbed landmarks
-    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box())
+    # perturbed landmarks: scale 1 ± 5%, rotation up to 18°, translation up to 10% of the box
+    s = noisy_shape_from_bounding_box(gt_s, gt_s.bounding_box(), noise_percentage=0.1)
     
     # fit image
     fr = fitter.fit_from_shape(i, s, gt_shape=gt_s) 
